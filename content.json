@@ -1,0 +1,197 @@
+{
+  "telephone": "02 99 58 22 67",
+  "telephone_lien": "+33299582267",
+  "email": "nordin-paysage@orange.fr",
+  "adresse": "2 bis rue des Métiers, 35730 Pleurtuit",
+  "horaires": "[vos horaires]",
+  "zone": "Pleurtuit et [vos communes]",
+  "accueil": {
+    "titre": "Paysagiste à Pleurtuit",
+    "sous_titre": "Création et entretien de jardins, terrasses, haies et élagage.",
+    "bouton_appel": "Appeler le 02 99 58 22 67",
+    "bouton_devis": "Demander un devis",
+    "note_google": "4,9 sur 5",
+    "note_google_suite": "sur Google (21 avis) · Pleurtuit et [vos communes]",
+    "photo": "/uploads/hero.jpg",
+    "position": "50% 70%",
+    "credit": "Photo : Acabashi, CC BY-SA 4.0, Wikimedia Commons",
+    "prestations_titre": "Nos prestations",
+    "prestations": [
+      {
+        "titre": "Création de jardin",
+        "detail": "Plan, plantations, allées"
+      },
+      {
+        "titre": "Terrasses et pavage",
+        "detail": "Pose soignée, durable"
+      },
+      {
+        "titre": "Entretien",
+        "detail": "Tonte, débroussaillage, gazon"
+      },
+      {
+        "titre": "Haies",
+        "detail": "Taille et plantation"
+      },
+      {
+        "titre": "Élagage et abattage",
+        "detail": "En sécurité, terrain nettoyé"
+      }
+    ],
+    "avis_texte": "« Excellente prestation réalisée dans les temps. L'élagage de deux chênes s'est parfaitement déroulé. »",
+    "avis_auteur": "Alain C. · avis Google"
+  },
+  "prestations": {
+    "titre": "Nos prestations",
+    "intro": "Du jardin neuf à l'entretien courant, Nordin intervient chez les particuliers.",
+    "liste": [
+      {
+        "titre": "Création de jardin",
+        "texte": "Plan, plantations, massifs et allées pour un jardin pensé pour votre terrain.",
+        "projet": "Création de jardin",
+        "image": "/uploads/about.jpg",
+        "position": "15% 85%",
+        "credit": "Wikimedia Commons, CC0"
+      },
+      {
+        "titre": "Terrasses et pavage",
+        "texte": "Terrasse et pavage extérieur posés proprement.",
+        "projet": "Terrasse ou pavage",
+        "image": "/uploads/s2.jpg",
+        "position": "50% 50%",
+        "credit": "Wikimedia Commons, CC BY-SA 4.0"
+      },
+      {
+        "titre": "Entretien du jardin",
+        "texte": "Tonte, débroussaillage, broyage de végétaux, pose de gazon.",
+        "projet": "Entretien du jardin"
+      },
+      {
+        "titre": "Haies",
+        "texte": "Taille et entretien de haies, plantation.",
+        "projet": "Haies"
+      },
+      {
+        "titre": "Élagage et abattage",
+        "texte": "Élagage, abattage et dessouchage.",
+        "projet": "Élagage ou abattage"
+      },
+      {
+        "titre": "Arrosage et eau de pluie",
+        "texte": "Arrosage automatique et récupération d'eau de pluie.",
+        "projet": "Arrosage"
+      }
+    ]
+  },
+  "presentation": {
+    "titre": "Un paysagiste près de chez vous",
+    "texte": "Nordin Paysage est une entreprise individuelle installée à Pleurtuit. Nordin crée, aménage et entretient des jardins. [Votre présentation en trois ou quatre phrases : votre parcours, votre façon de travailler.]",
+    "points": [
+      "Un seul interlocuteur, du premier appel à la fin du chantier",
+      "Devis écrit avant le début des travaux",
+      "Déchets verts évacués ou broyés"
+    ],
+    "bouton": "Parler de votre projet",
+    "image": "/uploads/about.jpg",
+    "position": "50% 50%",
+    "credit": "Wikimedia Commons, CC0"
+  },
+  "realisations": {
+    "titre": "Réalisations",
+    "intro": "Quelques chantiers. [Vos photos, avec la commune et l'année]",
+    "photos": [
+      {
+        "image": "/uploads/g1.jpg",
+        "position": "90% 95%",
+        "credit": "Wikimedia Commons, CC0"
+      },
+      {
+        "image": "/uploads/s2.jpg",
+        "position": "10% 40%",
+        "credit": "Wikimedia Commons, CC BY-SA 4.0"
+      },
+      {},
+      {},
+      {},
+      {}
+    ]
+  },
+  "avis": {
+    "titre": "Ce que disent nos clients",
+    "note": "4,9",
+    "detail": "sur Google · 21 avis",
+    "liste": [
+      {
+        "texte": "« Après avoir sollicité plusieurs entreprises pour l'abattage d'une haie, j'ai choisi Nordin paysage et j'en suis ravi : devis compétitif, délais respectés, collaborateurs très sympas et à l'écoute et surtout travail efficace et particulièrement soigné. Merci beaucoup. »",
+        "auteur": "Yves C. · avis Google"
+      },
+      {
+        "texte": "« Excellente prestation réalisée dans les temps. L'élagage de deux chênes s'est parfaitement déroulé. Le terrain a été nettoyé et rendu comme s'il n'y avait pas eu de travaux. Bravo. »",
+        "auteur": "Alain C. · avis Google"
+      },
+      {
+        "texte": "« Contrat d'entretien de tonte de mon jardin depuis 1 an. Très satisfaite. Travail bien fait. Très bon professionnel et le personnel au top. Tout est très bien nettoyé. Je recommande à 100 %. »",
+        "auteur": "Françoise C. · avis Google"
+      }
+    ]
+  },
+  "tarifs": {
+    "titre": "Tarifs",
+    "intro": "Chaque jardin est différent : le prix exact est donné dans un devis écrit.",
+    "liste": [
+      {
+        "prestation": "Entretien de jardin (tonte, taille, débroussaillage)",
+        "prix": "À partir de [votre prix]"
+      },
+      {
+        "prestation": "Taille de haies",
+        "prix": "À partir de [votre prix]"
+      },
+      {
+        "prestation": "Pavage et terrasse, fourniture et pose",
+        "prix": "À partir de [votre prix]"
+      },
+      {
+        "prestation": "Création de jardin",
+        "prix": "À partir de [votre prix]"
+      },
+      {
+        "prestation": "Élagage et abattage",
+        "prix": "À partir de [votre prix]"
+      }
+    ]
+  },
+  "faq": {
+    "titre": "Questions fréquentes",
+    "liste": [
+      {
+        "question": "Le devis est-il gratuit ?",
+        "reponse": "[Votre réponse]"
+      },
+      {
+        "question": "Quel délai avant le début des travaux ?",
+        "reponse": "[Votre réponse]"
+      },
+      {
+        "question": "Intervenez-vous chez les professionnels ?",
+        "reponse": "[Votre réponse]"
+      },
+      {
+        "question": "Pouvez-vous entretenir mon jardin après sa création ?",
+        "reponse": "Oui, l'entretien (tonte, taille de haies, débroussaillage) fait partie de nos prestations."
+      }
+    ]
+  },
+  "pied": {
+    "mentions": "[à compléter]",
+    "legal": "Entrepreneur individuel · Nordin Lakehal · SIRET 502 177 314 00031",
+    "liste_prestations": [
+      "Création de jardin",
+      "Terrasses et pavage",
+      "Entretien",
+      "Haies",
+      "Élagage et abattage",
+      "Arrosage"
+    ]
+  }
+}
