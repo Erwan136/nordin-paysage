@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nordin Paysage, paysagiste à Pleurtuit (35) – jardins, terrasses, haies</title>
+<meta name="claude:search" content="Maquette de site vitrine pour un paysagiste de Pleurtuit en Bretagne. Grande photo de jardin en tête de page, prestations illustrées, galerie de réalisations, avis, tarifs indicatifs et formulaire de devis. Mise en page sobre d'entreprise artisanale, avec le téléphone toujours visible et une barre d'appel fixe sur mobile.">
+<meta name="description" content="Nordin Paysage, paysagiste à Pleurtuit (35) : création de jardins, terrasses et pavage, entretien, taille de haies, élagage, arrosage. Devis écrit gratuit. Tél. 02 99 58 22 67.">
+<meta name="theme-color" content="#1E3A24">
+<meta name="robots" content="noindex"><!-- aperçu : à retirer à la mise en ligne définitive -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Nordin Paysage, paysagiste à Pleurtuit">
+<meta property="og:description" content="Création de jardins, terrasses et pavage, entretien, haies, élagage, arrosage. Devis écrit gratuit.">
+<meta property="og:image" content="https://erwan136.github.io/nordin-paysage/apercu-v2/img/hero.jpg">
+<link rel="preload" as="image" href="img/hero.jpg" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LandscapingBusiness","name":"Nordin Paysage","telephone":"+33299582267","email":"nordin-paysage@orange.fr","address":{"@type":"PostalAddress","streetAddress":"2 bis rue des Métiers","postalCode":"35730","addressLocality":"Pleurtuit","addressCountry":"FR"},"areaServed":{"@type":"Place","name":"Pleurtuit et environs (Côte d'Émeraude)"}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Mise en page : site d'artisan classique. Fond blanc, vert feuillage, jaune pour les boutons, grandes photos, peu d'effets. */
+:root{--bg:#FFFFFF;--soft:#F3F5EE;--ink:#1F2A21;--muted:#566057;--green:#2F5D36;--dark:#1E3A24;--gold:#F0B400;--line:#DDE2D6;--serif:"Lora",Georgia,serif;--sans:"Open Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.6 var(--sans)}
+img{display:block;max-width:100%}
+a{color:var(--green)}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0;color:var(--dark)}
+h2{font-size:clamp(1.7rem,3vw,2.3rem);font-weight:600}
+h3{font-size:1.2rem;font-weight:600}
+p{margin:0}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+section[id]{scroll-margin-top:40px}
+:focus-visible{outline:3px solid var(--dark);outline-offset:2px}
+.ph{color:#7A5A00;border-bottom:1px dotted #B88700}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:4px;font:700 1rem var(--sans);text-decoration:none;border:2px solid var(--gold);background:var(--gold);color:#1C1C10;cursor:pointer}
+.btn:hover{background:#FFC91F;border-color:#FFC91F}
+.btn.alt{background:transparent;border-color:#fff;color:#fff}
+.btn.alt:hover{background:#fff;color:var(--dark)}
+.btn.line{background:transparent;border-color:var(--green);color:var(--green)}
+.btn.line:hover{background:var(--green);color:#fff}
+
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px}
+.logo{text-decoration:none;color:var(--dark);font:700 1.45rem var(--serif);line-height:1.05}
+.logo small{display:block;font:400 .78rem var(--sans);color:var(--muted);margin-top:3px}
+nav{display:flex;gap:24px}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
+nav a:hover{color:var(--green);text-decoration:underline}
+.hd-tel{font:700 1.25rem var(--serif);color:var(--dark);text-decoration:none;white-space:nowrap}
+
+.hero{position:relative;color:#fff;background:#25402b;min-height:max(500px,calc(100vh - 73px));min-height:max(500px,calc(100svh - 73px));max-height:none;display:flex;align-items:center}
+.scroll{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:2;color:#fff;text-decoration:none;font-size:.85rem;text-align:center;opacity:.9}
+.scroll::after{content:"";display:block;width:10px;height:10px;margin:6px auto 0;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg)}
+.hero .bg{object-position:50% 60%;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,34,22,.82),rgba(18,34,22,.45) 60%,rgba(18,34,22,.2));z-index:1}
+.hero .wrap{width:100%;position:relative;z-index:2;padding-top:70px;padding-bottom:70px}
+.hero h1{color:#fff;font-size:clamp(2.2rem,5vw,3.6rem);font-weight:700;max-width:16ch}
+.hero p.sub{font-size:1.2rem;max-width:34ch;margin:16px 0 28px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.hero .ph{color:#FFD65A;border-color:#FFD65A}
+.hero .note{margin-top:22px;font-size:.95rem;opacity:.95}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
+.hcard{background:rgba(255,255,255,.96);color:var(--ink);border-radius:6px;padding:24px 24px 22px;box-shadow:0 10px 34px rgba(0,0,0,.28)}
+.hcard h2{font-size:1.25rem;margin-bottom:12px}
+.hcard ul{list-style:none;margin:0;padding:0}
+.hcard li{display:flex;gap:12px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line)}
+.hcard li b{font:600 1.02rem var(--serif);color:var(--dark);min-width:140px}
+.hcard li span{font-size:.9rem;color:var(--muted)}
+.hcard .btn{width:100%;margin-top:16px}
+.hcard blockquote{margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:.93rem;color:var(--ink)}
+.hcard blockquote cite{display:block;margin-top:6px;font-style:normal;font-weight:700;font-size:.85rem}
+.hcard .stars{font-size:1rem;letter-spacing:1px;display:block;margin-bottom:4px}
+.credit{position:absolute;right:10px;bottom:6px;z-index:2;font-size:.58rem;color:rgba(255,255,255,.45)}
+
+section.blk{padding:64px 0}
+section.soft{background:var(--soft)}
+.head{margin-bottom:30px;max-width:60ch}
+.head p{color:var(--muted);margin-top:8px}
+
+.svc{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-auto-rows:210px;gap:16px}
+.sv{position:relative;overflow:hidden;border-radius:6px;background:#2F5D36;color:#fff}
+.sv:first-child{grid-row:span 2}
+.sv:last-child{grid-column:1/-1}
+.sv .im{position:absolute;inset:0;background:#2F5D36}
+.sv img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.sv:hover img{transform:scale(1.03)}
+.sv .tx{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 16px;background:linear-gradient(transparent,rgba(12,28,16,.88));display:flex;flex-direction:column;gap:4px}
+.sv h3{color:#fff;font-size:1.25rem}
+.sv p{color:rgba(255,255,255,.9);font-size:.92rem}
+.sv a{margin-top:4px;font-weight:700;font-size:.92rem;color:#FFD65A}
+.empty{position:absolute;inset:0;display:grid;place-items:start end;padding:8px 10px;background:linear-gradient(135deg,#3F6B45,#2A4D30);color:rgba(255,255,255,.55);font-size:.62rem}
+.tag{position:absolute;right:8px;top:8px;font-size:.6rem;color:rgba(255,255,255,.7);text-shadow:0 1px 2px rgba(0,0,0,.6)}
+
+.about{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.about .im{position:relative;aspect-ratio:4/3;overflow:hidden;background:#cfd8c6}
+.about img{width:100%;height:100%;object-fit:cover}
+.about p+p{margin-top:12px}
+.facts{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px}
+.facts li{padding-left:22px;position:relative}
+.facts li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;background:var(--green)}
+
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:230px;gap:10px}
+.gal figure{margin:0;position:relative;overflow:hidden;background:#cfd8c6}
+.gal figure:nth-child(1){grid-column:span 2}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;color:#fff;font-size:.82rem;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+
+.avis .top{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+.avis .big{font:700 2.6rem var(--serif);color:var(--dark)}
+.stars{color:#D9A400;font-size:1.25rem;letter-spacing:2px}
+.cit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cit blockquote{margin:0;background:#fff;border:1px solid var(--line);padding:20px}
+.cit cite{display:block;margin-top:10px;font-style:normal;font-weight:700;font-size:.92rem}
+
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}
+th,td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line)}
+th{background:var(--soft);font-family:var(--serif)}
+td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+.small{font-size:.88rem;color:var(--muted);margin-top:10px}
+
+.ct{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:start}
+.ct dl{margin:22px 0 0;display:grid;gap:14px}
+.ct dt{font-weight:700;color:var(--dark)}
+.ct dd{margin:0}
+.big-tel{font:700 2.2rem var(--serif);color:var(--dark);text-decoration:none;display:block;margin-top:14px}
+form{background:var(--soft);padding:26px;display:grid;gap:14px;border:1px solid var(--line)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f label{display:block;font-weight:600;font-size:.9rem;margin-bottom:4px}
+.f input,.f select,.f textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid #9AA596;border-radius:3px;background:#fff;min-height:46px}
+.f textarea{min-height:100px}
+.ok{display:none;background:var(--dark);color:#fff;padding:12px 14px}
+.ok.show{display:block}
+
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{font:600 1.08rem var(--serif);cursor:pointer;color:var(--dark)}
+details p{margin-top:8px;color:var(--muted)}
+
+footer{background:var(--dark);color:#D5E0D3;padding:44px 0 100px;font-size:.93rem}
+footer .cols{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:34px}
+footer h3{color:#fff;font-size:1.05rem;margin-bottom:10px}
+footer a{color:#D5E0D3}
+footer .bas{margin-top:28px;padding-top:16px;border-top:1px solid rgba(255,255,255,.18);font-size:.82rem;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+.callbar{display:none}
+@media (max-width:900px){
+  nav,.hd-tel{display:none}
+  .cit,.about,.ct,footer .cols{grid-template-columns:minmax(0,1fr)}
+  .svc{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
+  .sv{min-height:230px}
+  .sv:first-child{grid-row:span 1;min-height:260px}
+  .sv:last-child{grid-column:auto}
+  .about,.ct{gap:26px}
+  .gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px}
+  .gal figure:nth-child(1){grid-column:span 2}
+  section.blk{padding:46px 0}
+  section[id]{scroll-margin-top:56px}
+  .hero{min-height:max(460px,calc(100vh - 73px));min-height:max(460px,calc(100svh - 73px))}
+  .scroll{bottom:84px}
+  .hgrid{grid-template-columns:minmax(0,1fr);gap:28px}
+  .hcard li b{min-width:120px}
+  .hero .wrap{padding-top:40px;padding-bottom:90px}
+  .hero::before{background:linear-gradient(rgba(18,34,22,.7),rgba(18,34,22,.55))}
+  .callbar{display:grid;grid-template-columns:1.3fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 14px rgba(0,0,0,.12)}
+  .callbar .btn{min-height:52px;padding:0 10px}
+}
+@media (max-width:520px){.f2{grid-template-columns:minmax(0,1fr)}th,td{padding:12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#haut">Nordin Paysage<small>Paysagiste à Pleurtuit</small></a>
+  <nav aria-label="Navigation principale"><a href="#prestations">Prestations</a><a href="#realisations">Réalisations</a><a href="#avis">Avis</a><a href="#tarifs">Tarifs</a><a href="#contact">Contact</a></nav>
+  <a class="hd-tel" href="tel:+33299582267">02 99 58 22 67</a>
+</div></header>
+
+<main id="haut">
+<section class="hero">
+  <img class="bg" width="1600" height="900" fetchpriority="high" decoding="async" data-ph="hero" alt="Jardin aménagé avec massifs et pelouse (photo provisoire)" src="">
+  <div class="wrap hgrid"><div class="hl">
+    <h1>Paysagiste à Pleurtuit</h1>
+    <p class="sub">Création et entretien de jardins, terrasses, haies et élagage.</p>
+    <div class="row"><a class="btn" href="tel:+33299582267">Appeler le 02 99 58 22 67</a><a class="btn alt" href="#contact">Demander un devis</a></div>
+    <p class="note"><strong>4,9 sur 5</strong> sur Google (21 avis) · Pleurtuit et <span class="ph">[vos communes]</span></p>
+    </div>
+    <aside class="hcard" aria-label="Aperçu des prestations">
+      <h2>Nos prestations</h2>
+      <ul>
+        <li><b>Création de jardin</b><span>Plan, plantations, allées</span></li>
+        <li><b>Terrasses et pavage</b><span>Pose soignée, durable</span></li>
+        <li><b>Entretien</b><span>Tonte, débroussaillage, gazon</span></li>
+        <li><b>Haies</b><span>Taille et plantation</span></li>
+        <li><b>Élagage et abattage</b><span>En sécurité, terrain nettoyé</span></li>
+      </ul>
+      <a class="btn" href="#prestations">Voir toutes les prestations</a>
+      <blockquote><span class="stars" aria-hidden="true">★★★★★</span>« Excellente prestation réalisée dans les temps. L'élagage de deux chênes s'est parfaitement déroulé. »<cite>Alain C. · avis Google</cite></blockquote>
+    </aside>
+  </div>
+  <a class="scroll" href="#prestations">Nos prestations</a>
+  <span class="credit" data-credit="hero"></span>
+</section>
+
+<section class="blk soft" id="prestations"><div class="wrap">
+  <div class="head"><h2>Nos prestations</h2><p>Du jardin neuf à l'entretien courant, Nordin intervient chez les particuliers.</p></div>
+  <div class="svc" id="svc"></div>
+</div></section>
+
+<section class="blk"><div class="wrap about">
+  <div>
+    <h2>Un paysagiste près de chez vous</h2>
+    <p style="margin-top:14px">Nordin Paysage est une entreprise individuelle installée à Pleurtuit. Nordin crée, aménage et entretient des jardins. <span class="ph">[Votre présentation en trois ou quatre phrases : votre parcours, votre façon de travailler.]</span></p>
+    <ul class="facts"><li>Un seul interlocuteur, du premier appel à la fin du chantier</li><li>Devis écrit avant le début des travaux</li><li>Déchets verts évacués ou broyés</li></ul>
+    <p style="margin-top:22px"><a class="btn line" href="#contact">Parler de votre projet</a></p>
+  </div>
+  <div class="im"><img data-ph="about" alt="Jardin d'agrément entretenu (photo provisoire)" src=""><span class="tag" data-credit="about"></span></div>
+</div></section>
+
+<section class="blk soft" id="realisations"><div class="wrap">
+  <div class="head"><h2>Réalisations</h2><p>Quelques chantiers. <span class="ph">[Vos photos, avec la commune et l'année]</span></p></div>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section class="blk avis" id="avis"><div class="wrap">
+  <div class="head"><h2>Ce que disent nos clients</h2></div>
+  <div class="top"><span class="big">4,9</span><span class="stars" aria-hidden="true">★★★★★</span><span>sur Google · 21 avis</span></div>
+  <div class="cit">
+    <blockquote><p>« Après avoir sollicité plusieurs entreprises pour l'abattage d'une haie, j'ai choisi Nordin paysage et j'en suis ravi : devis compétitif, délais respectés, collaborateurs très sympas et à l'écoute et surtout travail efficace et particulièrement soigné. Merci beaucoup. »</p><cite>Yves C. · avis Google</cite></blockquote><blockquote><p>« Excellente prestation réalisée dans les temps. L'élagage de deux chênes s'est parfaitement déroulé. Le terrain a été nettoyé et rendu comme s'il n'y avait pas eu de travaux. Bravo. »</p><cite>Alain C. · avis Google</cite></blockquote><blockquote><p>« Contrat d'entretien de tonte de mon jardin depuis 1 an. Très satisfaite. Travail bien fait. Très bon professionnel et le personnel au top. Tout est très bien nettoyé. Je recommande à 100 %. »</p><cite>Françoise C. · avis Google</cite></blockquote>
+  </div>
+</div></section>
+
+<section class="blk soft" id="tarifs"><div class="wrap">
+  <div class="head"><h2>Tarifs</h2><p>Chaque jardin est différent : le prix exact est donné dans un devis écrit.</p></div>
+  <table><thead><tr><th>Prestation</th><th style="text-align:right">Prix</th></tr></thead><tbody>
+    <tr><td>Entretien de jardin (tonte, taille, débroussaillage)</td><td>À partir de <span class="ph">[votre prix]</span></td></tr>
+    <tr><td>Taille de haies</td><td>À partir de <span class="ph">[votre prix]</span></td></tr>
+    <tr><td>Pavage et terrasse, fourniture et pose</td><td>À partir de <span class="ph">[votre prix]</span></td></tr>
+    <tr><td>Création de jardin</td><td>À partir de <span class="ph">[votre prix]</span></td></tr>
+    <tr><td>Élagage et abattage</td><td>À partir de <span class="ph">[votre prix]</span></td></tr>
+  </tbody></table>
+  
+</div></section>
+
+<section class="blk" id="contact"><div class="wrap ct">
+  <div>
+    <h2>Contact et devis</h2>
+    <a class="big-tel" href="tel:+33299582267">02 99 58 22 67</a>
+    <dl>
+      <div><dt>E-mail</dt><dd>nordin-paysage@orange.fr</dd></div>
+      <div><dt>Adresse</dt><dd>2 bis rue des Métiers, 35730 Pleurtuit</dd></div>
+      <div><dt>Horaires</dt><dd class="ph">[vos horaires]</dd></div>
+      <div><dt>Zone d'intervention</dt><dd>Pleurtuit et <span class="ph">[vos communes]</span></dd></div>
+    </dl>
+  </div>
+  <form id="devis" class="f" novalidate>
+    <h3>Demande de devis</h3>
+    <div class="f2"><div><label for="f-nom">Nom</label><input id="f-nom" autocomplete="name"></div><div><label for="f-tel">Téléphone</label><input id="f-tel" type="tel" autocomplete="tel"></div></div>
+    <div class="f2"><div><label for="f-com">Commune du chantier</label><input id="f-com"></div><div><label for="f-type">Projet</label><select id="f-type"><option>Création de jardin</option><option>Terrasse ou pavage</option><option>Entretien du jardin</option><option>Haies</option><option>Élagage ou abattage</option><option>Arrosage</option><option>Autre</option></select></div></div>
+    <div><label for="f-msg">Votre message</label><textarea id="f-msg"></textarea></div>
+    <div><label for="f-photo">Photos de votre terrain (facultatif)</label><input id="f-photo" type="file" accept="image/*" multiple></div>
+    <button class="btn" type="submit">Envoyer ma demande</button>
+    <p class="ok" id="ok" role="status">Maquette : aucun message n'est envoyé. Sur le site en ligne, la demande vous arrive directement.</p>
+  </form>
+</div></section>
+
+<section class="blk"><div class="wrap" style="max-width:820px">
+  <div class="head"><h2>Questions fréquentes</h2></div>
+  <details open><summary>Le devis est-il gratuit ?</summary><p class="ph">[Votre réponse]</p></details>
+  <details><summary>Quel délai avant le début des travaux ?</summary><p class="ph">[Votre réponse]</p></details>
+  <details><summary>Intervenez-vous chez les professionnels ?</summary><p class="ph">[Votre réponse]</p></details>
+  <details><summary>Pouvez-vous entretenir mon jardin après sa création ?</summary><p>Oui, l'entretien (tonte, taille de haies, débroussaillage) fait partie de nos prestations.</p></details>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div><h3>Nordin Paysage</h3><p>Paysagiste à Pleurtuit<br>2 bis rue des Métiers, 35730 Pleurtuit<br>Tél. <a href="tel:+33299582267">02 99 58 22 67</a><br>nordin-paysage@orange.fr</p></div>
+    <div><h3>Horaires</h3><p class="ph" style="color:#F0D27A">[vos horaires]</p></div>
+    <div><h3>Prestations</h3><p>Création de jardin<br>Terrasses et pavage<br>Entretien<br>Haies<br>Élagage et abattage<br>Arrosage</p></div>
+  </div>
+  <div class="bas"><span>Entrepreneur individuel · Nordin Lakehal · SIRET 502 177 314 00031</span><span>Mentions légales <span class="ph" style="color:#F0D27A">[à compléter]</span> · Site réalisé par Erwan Prevost</span></div>
+</div></footer>
+
+<style>.mbtn{display:none}@media (max-width:900px){table,thead,tbody,tr,th,td{display:block;width:auto!important}thead{display:none}tr{padding:14px 14px;border-bottom:1px solid var(--line)}tr:last-child{border-bottom:0}td{padding:0!important;text-align:left!important;overflow-wrap:normal!important;word-break:normal!important;hyphens:none}td:first-child{font-weight:600;margin-bottom:4px}td:last-child{font-size:.95rem;color:var(--muted)}td:last-child *{overflow-wrap:normal!important}.callbar{padding:6px 12px calc(6px + env(safe-area-inset-bottom))!important;gap:8px}.callbar .btn{min-height:42px!important;font-size:.95rem;padding:0 8px}body{padding-bottom:62px}}@media (max-width:900px){.hcard li{flex-direction:column;gap:2px;padding:9px 0}.hcard li b{min-width:0;font-size:1rem}.hcard li span{font-size:.9rem}.hcard blockquote{display:none}.hcard{padding:20px 20px 18px}.hcard .btn{margin-top:14px}.hero .scroll{display:none}.hero .wrap{padding-bottom:70px}.svc{grid-auto-rows:auto}.svc>*{min-height:170px}.gal figure:nth-child(n+4){display:none}.gal{grid-auto-rows:130px}table{table-layout:fixed}td,th{padding:12px 10px;overflow-wrap:anywhere}td:last-child{width:44%;white-space:normal!important;text-align:right}td:last-child *{white-space:normal!important;overflow-wrap:anywhere}table{width:100%;max-width:100%}.ph{overflow-wrap:anywhere}.mbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--green);border-radius:6px;background:#fff;color:var(--green);font:700 .95rem var(--sans,'Open Sans',sans-serif);cursor:pointer}header nav.open{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 10px 20px rgba(0,0,0,.12)}header nav.open a{padding:16px 20px;font-size:1.05rem;border-top:1px solid var(--line)}html,body{overflow-x:hidden}}</style>
+<script>window.addEventListener('load',function(){var h=document.querySelector('header .wrap'),n=document.querySelector('header nav');if(h&&n&&!document.querySelector('.mbtn')){var b=document.createElement('button');b.type='button';b.className='mbtn';b.setAttribute('aria-expanded','false');b.textContent='Menu';b.onclick=function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Fermer':'Menu'};h.appendChild(b);n.addEventListener('click',function(e){if(e.target.tagName=='A'){n.classList.remove('open');b.textContent='Menu'}})}var i=document.querySelector('img[data-ph="hero"]');if(i){i.src='img/hero.jpg';i.style.objectPosition='50% 70%'}var c=document.querySelector('[data-credit="hero"]');if(c)c.textContent='Photo : Acabashi, CC BY-SA 4.0, Wikimedia Commons'});</script>
+<div class="callbar"><a class="btn" href="tel:+33299582267">Appeler</a><a class="btn line" href="#contact">Devis</a></div>
+
+<script>
+var PH={"hero": {"d": "img/hero.jpg", "c": "Wikimedia Commons, CC0", "pos": "50% 60%"}, "about": {"d": "img/about.jpg", "c": "Wikimedia Commons, CC0", "pos": "50% 50%"}, "s1": {"d": "img/s1.jpg", "c": "Wikimedia Commons, CC0", "pos": "15% 85%"}, "s2": {"d": "img/s2.jpg", "c": "Wikimedia Commons, CC BY-SA 4.0", "pos": "50% 50%"}, "g1": {"d": "img/g1.jpg", "c": "Wikimedia Commons, CC0", "pos": "90% 95%"}, "g2": {"d": "img/g2.jpg", "c": "Wikimedia Commons, CC BY-SA 4.0", "pos": "10% 40%"}};
+var SV=[["s1","Création de jardin","Plan, plantations, massifs et allées pour un jardin pensé pour votre terrain.","Création de jardin"],["s2","Terrasses et pavage","Terrasse et pavage extérieur posés proprement.","Terrasse ou pavage"],["s3","Entretien du jardin","Tonte, débroussaillage, broyage de végétaux, pose de gazon.","Entretien du jardin"],["s4","Haies","Taille et entretien de haies, plantation.","Haies"],["s5","Élagage et abattage","Élagage, abattage et dessouchage.","Élagage ou abattage"],["s6","Arrosage et eau de pluie","Arrosage automatique et récupération d'eau de pluie.","Arrosage"]];
+var GL=["g1","g2","g3","g4","g5","g6"];
+function img(k,alt){var p=PH[k];return p?'<img width="900" height="600" loading="lazy" decoding="async" src="'+p.d+'" alt="'+alt+' (photo provisoire)'+'" style="object-position:'+p.pos+'">':'<div class="empty">Photo à venir</div>'}
+function cr(k){var p=PH[k];return p?'<span class="tag">Photo provisoire</span>':''}
+document.getElementById('svc').innerHTML=SV.map(function(v){return '<article class="sv"><div class="im">'+img(v[0],v[1])+cr(v[0])+'</div><div class="tx"><h3>'+v[1]+'</h3><p>'+v[2]+'</p><a href="#contact" data-p="'+v[3]+'">Demander un devis</a></div></article>'}).join('');
+document.getElementById('gal').innerHTML=GL.map(function(k,i){return '<figure>'+img(k,'Réalisation '+(i+1)+', exemple de jardin')+(PH[k]?'<figcaption>Photo provisoire</figcaption>':'')+'</figure>'}).join('');
+document.querySelectorAll('img[data-ph]').forEach(function(e){var p=PH[e.dataset.ph];if(p){e.src=p.d;e.style.objectPosition=p.pos}});
+['hero','about'].forEach(function(k){var e=document.querySelector('[data-credit="'+k+'"]');if(e&&PH[k])e.textContent='Photo provisoire · '+PH[k].c});
+document.getElementById('svc').addEventListener('click',function(e){var a=e.target.closest('a[data-p]');if(a)document.getElementById('f-type').value=a.dataset.p});
+document.getElementById('devis').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').classList.add('show')});
+</script>
+</body>
+</html>
