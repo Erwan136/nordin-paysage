@@ -30,7 +30,7 @@ h3{font-size:1.4rem;line-height:1.2;letter-spacing:-.015em}
 .blk{padding:clamp(76px,11vw,160px) 0}
 [id]{scroll-margin-top:72px}#haut{scroll-margin-top:0}
 :focus-visible{outline:3px solid #6E8BFF;outline-offset:3px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border:0;border-radius:4px;background:var(--jaune);color:#14251A;font:600 1.05rem var(--f);text-decoration:none;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border:0;border-radius:999px;background:var(--jaune);color:#14251A;font:600 1.05rem var(--f);text-decoration:none;cursor:pointer}
 .btn:hover{background:#F8FD7D}.btn:active{transform:translateY(1px)}
 .btn.vert{background:var(--nuit);color:#fff}.btn.vert:hover{background:var(--vert)}
 .btn.clair{background:#ffffff26;color:#fff;box-shadow:inset 0 0 0 1px #ffffff99}.btn.clair:hover{background:#fff;color:var(--nuit)}
@@ -55,19 +55,20 @@ h1{font-size:clamp(3rem,8.4vw,7.6rem);line-height:.96;max-width:11ch}
 .phrase{font-size:clamp(1.7rem,3.7vw,3.1rem);line-height:1.2;letter-spacing:-.022em;max-width:25ch;font-weight:500;text-wrap:pretty}
 .duo{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(28px,6vw,96px);align-items:end}
 .duo p+p{margin-top:14px}.duo .d{color:var(--gris);font-size:1.1rem}
-.mos{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;margin-top:clamp(30px,4vw,56px)}
-.t{position:relative;overflow:hidden;display:block;color:#fff;text-decoration:none;background:#24382A;height:clamp(300px,36vw,520px);grid-column:span 5}
-.creation,.haies{grid-column:span 7}.elagage{grid-column:span 7}.haies{grid-column:span 5}.entretien{grid-column:span 7}
-.t::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b160f00 45%,#0b160fd1)}
-.t img{transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
-.t:hover img{transform:scale(1.045)}
-.l{position:absolute;inset:auto 24px 22px;z-index:1;display:grid;gap:4px}.l strong{font-weight:500;font-size:clamp(1.5rem,2.3vw,2.1rem);line-height:1.1;letter-spacing:-.02em}
-.large{height:min(86svh,900px)}
+.dire{padding-top:clamp(90px,13vw,190px)}
+.dire .phrase{font-size:clamp(2.1rem,5.4vw,5rem);line-height:1.1;letter-spacing:-.034em;max-width:19ch;text-wrap:wrap}
+.ouvre{margin-top:clamp(56px,8vw,120px);height:min(92svh,960px)}.ouvre-c{height:100%;overflow:hidden}
+.sous{margin-top:14px;color:#B9C6BC;font-size:1.1rem}
+.mos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,4.4vw,64px) clamp(16px,2vw,28px);margin-top:clamp(34px,4.5vw,64px)}
+.t{display:block;color:#fff;text-decoration:none}
+.ph{display:block;overflow:hidden;border-radius:20px;aspect-ratio:4/3;background:#24382A}
+.t img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}.t:hover img{transform:scale(1.04)}.t:active .ph{opacity:.8}
+.l{display:grid;gap:4px;margin-top:16px;color:#B9C6BC}.l strong{font-weight:500;font-size:clamp(1.45rem,2.2vw,2rem);line-height:1.15;letter-spacing:-.02em;color:#fff}
 .eta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,44px);list-style:none;margin:clamp(34px,5vw,72px) 0 0;padding:0;counter-reset:e}
-.eta li{counter-increment:e;border-top:1px solid #ffffff4d;padding-top:18px}.eta li::before{content:counter(e);display:block;font-size:1rem;margin-bottom:34px;color:var(--jaune)}
-.eta p{margin-top:10px;color:#D3DDD5}
+.eta li{counter-increment:e;}.eta li::before{content:counter(e);display:block;font-size:1rem;margin-bottom:14px;color:var(--gris)}
+.eta p{margin-top:10px;color:var(--gris)}
 .nuit{background:var(--nuit);color:#fff}
-.equipe{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}.equipe>div:first-child{min-height:560px;overflow:hidden}
+.equipe{max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,56px);display:grid;grid-template-columns:1fr 1fr;align-items:stretch}.equipe>div:first-child{min-height:560px;overflow:hidden;border-radius:20px}
 .equipe .tx{padding:clamp(48px,8vw,130px) clamp(20px,6vw,96px);align-self:center}.equipe p{margin-top:20px;font-size:1.1rem;max-width:44ch;color:var(--gris)}.equipe .btn{margin-top:30px}
 blockquote{margin:0}cite{display:block;margin-top:16px;font-style:normal;color:var(--gris)}
 .gr p{font-size:clamp(1.6rem,3.4vw,2.9rem);line-height:1.22;letter-spacing:-.022em;font-weight:500;max-width:27ch;text-wrap:pretty}
@@ -82,15 +83,15 @@ blockquote{margin:0}cite{display:block;margin-top:16px;font-style:normal;color:v
 .gt{display:inline-block;font-size:clamp(1.9rem,3.6vw,3rem);font-weight:500;letter-spacing:-.02em;text-decoration:none;margin-top:24px}.gt:hover{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px}
 dl{margin:26px 0 0;display:grid;gap:6px}dl div{display:flex;gap:14px}dt{opacity:.75;min-width:76px}dd{margin:0}
 dd a{display:inline-block}
-form{background:#fff;color:var(--encre);border-radius:4px;padding:clamp(22px,3vw,40px);display:grid;gap:16px}
+form{background:#fff;color:var(--encre);border-radius:20px;padding:clamp(22px,3vw,40px);display:grid;gap:16px}
 .f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:block;font-weight:500;font-size:.98rem;margin-bottom:6px}
-input,select,textarea{width:100%;min-width:0;min-height:50px;padding:10px 12px;border:1px solid #9AA69D;border-radius:4px;background:#fff;color:var(--encre);font:400 1rem var(--f)}
+input,select,textarea{width:100%;min-width:0;min-height:50px;padding:10px 12px;border:1px solid #9AA69D;border-radius:10px;background:#fff;color:var(--encre);font:400 1rem var(--f)}
 textarea{min-height:110px}[aria-invalid=true]{border-color:#B3261E}.err{color:#B3261E;font-size:.92rem}
 .plus summary{cursor:pointer;padding:4px 0;text-decoration:underline;text-underline-offset:4px;list-style:none}.plus>div{margin-top:12px}.ok{color:var(--vert);font-weight:500}.ok:empty{display:none}
 footer{background:var(--nuit);color:#D3DDD5;padding:56px 0}footer .wrap{display:flex;flex-wrap:wrap;gap:24px 80px;justify-content:space-between}footer strong{color:#fff;font-weight:600;font-size:1.3rem}footer .bas{flex-basis:100%;font-size:.92rem;border-top:1px solid #ffffff2e;padding-top:22px}
 .barre{display:none}
 .js .rv{opacity:0;transform:translateY(26px)}.js .rv.vu{opacity:1;transform:none;transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
-@media (min-width:801px){.js .t.haies,.js .t.terrasse,.js .t.arrosage{transition-delay:.12s}}
+@media (min-width:801px){}
 @media (max-width:1000px){nav{gap:18px}.tel{display:none}}
 @media (max-width:800px){
  header .wrap{height:66px}
@@ -100,14 +101,13 @@ footer{background:var(--nuit);color:#D3DDD5;padding:56px 0}footer .wrap{display:
  .hero::after{background:linear-gradient(180deg,#0b160f99 0,#0b160f00 18%),linear-gradient(0deg,#0b160fe6 0,#0b160fb3 30%,#0b160f00 62%)}
  .hero .wrap{padding-bottom:96px}.hero .rang{display:none}.bas-h{margin-top:18px}.bas-h p{font-size:1.1rem}
  .duo,.equipe,.av,.faq,.ct,.pt{grid-template-columns:minmax(0,1fr)}
- .mos{gap:8px;margin-inline:-20px}.t,.t.creation,.t.entretien,.t.haies,.t.elagage{grid-column:1/-1;height:74vw}.l{inset:auto 20px 18px}
- .t.entretien img{object-position:50% 100%}
- .large{height:70svh}.eta{grid-template-columns:minmax(0,1fr)}.eta li{display:grid;grid-template-columns:34px 1fr}.eta li::before{grid-row:1/3;margin:0;line-height:1.7}.eta p{grid-column:2}
- .equipe>div:first-child{min-height:0;height:100vw}
+ .mos{grid-template-columns:minmax(0,1fr)}.ouvre{height:78svh}.eta{grid-template-columns:minmax(0,1fr)}.eta li{display:grid;grid-template-columns:34px 1fr}.eta li::before{grid-row:1/3;margin:0;line-height:1.7}.eta p{grid-column:2}
+ .equipe>div:first-child{min-height:0;height:96vw}
  footer{padding-bottom:110px}
  .barre{display:grid;grid-template-columns:1.3fr 1fr;gap:8px;position:fixed;inset:auto 0 0;z-index:15;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#fff}
  .barre .btn{min-height:50px;padding:0 8px}
 }
+ @media (max-width:800px){.equipe .tx{padding:36px 0 0}}
 @media (max-width:420px){.f2{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.js .rv{opacity:1;transform:none}}
 </style>
@@ -120,16 +120,17 @@ footer{background:var(--nuit);color:#D3DDD5;padding:56px 0}footer .wrap{display:
 <section class="plan hero"><picture><source media="(max-width:800px)" srcset="img/hero-m.jpg"><img class="" src="img/hero.jpg" srcset="img/hero-s.jpg 1200w, img/hero.jpg 2000w" sizes="100vw" alt="" fetchpriority="high"></picture><div class="wrap"><h1>Paysagiste à Pleurtuit</h1>
  <div class="bas-h"><p>Jardins, terrasses, haies et grands arbres, depuis 2008.<span class="note">4,9 sur 5 sur Google, 21 avis</span></p>
  <div class="rang"><a class="btn" href="#contact">Demander un devis</a><a class="btn clair" href="tel:+33299582267">02 99 58 22 67</a></div></div></div></section>
-<section class="blk" id="prestations"><div class="wrap">
- <div class="duo rv"><h2>De la première pelletée à l'entretien</h2><p class="d">Choisissez vos travaux, la demande de devis se prépare toute seule.</p></div>
- <div class="mos"><a class="t creation rv" href="#contact" data-p="Création de jardin"><img class="" src="img/creation.jpg" srcset="img/creation-s.jpg 1200w, img/creation.jpg 2000w" sizes="(max-width:800px) 100vw, 60vw" alt="" loading="lazy"><span class="l"><strong>Création de jardin</strong><span>Plan, plantations, massifs, allées et pose de gazon.</span></span></a><a class="t terrasse rv" href="#contact" data-p="Terrasse ou pavage"><img class="" src="img/terrasse.jpg" srcset="img/terrasse-s.jpg 1200w, img/terrasse.jpg 2000w" sizes="(max-width:800px) 100vw, 60vw" alt="" loading="lazy"><span class="l"><strong>Terrasses et pavage</strong><span>Terrasses, allées et pavage extérieur.</span></span></a><a class="t entretien rv" href="#contact" data-p="Entretien du jardin"><img class="" src="img/entretien.jpg" srcset="img/entretien-s.jpg 1200w, img/entretien.jpg 2000w" sizes="(max-width:800px) 100vw, 60vw" alt="" loading="lazy"><span class="l"><strong>Entretien du jardin</strong><span>Tonte, débroussaillage, ramassage et broyage des végétaux.</span></span></a><a class="t haies rv" href="#contact" data-p="Haies"><img class="" src="img/haies.jpg" srcset="img/haies-s.jpg 1200w, img/haies.jpg 2000w" sizes="(max-width:800px) 100vw, 60vw" alt="" loading="lazy"><span class="l"><strong>Haies</strong><span>Taille, entretien et plantation.</span></span></a><a class="t elagage rv" href="#contact" data-p="Élagage ou abattage"><img class="" src="img/elagage.jpg" srcset="img/elagage-s.jpg 1200w, img/elagage.jpg 2000w" sizes="(max-width:800px) 100vw, 60vw" alt="" loading="lazy"><span class="l"><strong>Élagage et abattage</strong><span>Élagage, abattage et dessouchage.</span></span></a><a class="t arrosage rv" href="#contact" data-p="Arrosage"><img class="" src="img/arrosage.jpg" srcset="img/arrosage-s.jpg 1200w, img/arrosage.jpg 2000w" sizes="(max-width:800px) 100vw, 60vw" alt="" loading="lazy"><span class="l"><strong>Arrosage et eau de pluie</strong><span>Arrosage automatique et récupération de l’eau de pluie.</span></span></a></div></div></section>
-<section class="plan large" aria-hidden="true"><img class="px" src="img/large.jpg" srcset="img/large-s.jpg 1200w, img/large.jpg 2000w" sizes="100vw" alt="" loading="lazy"></section>
-<section class="blk nuit" id="deroulement"><div class="wrap"><h2 class="rv">Comment se passe un chantier</h2>
+<section class="nuit dire"><div class="wrap"><p class="phrase" id="phrase"><span>Nordin</span> <span>Lakehal</span> <span>et</span> <span>son</span> <span>équipe</span> <span>créent,</span> <span>entretiennent</span> <span>et</span> <span>élaguent</span> <span>les</span> <span>jardins</span> <span>de</span> <span>Pleurtuit</span> <span>et</span> <span>des</span> <span>communes</span> <span>voisines.</span></p></div>
+ <div class="ouvre" id="ouvre" aria-hidden="true"><div class="ouvre-c"><img class="" src="img/large.jpg" srcset="img/large-s.jpg 1200w, img/large.jpg 2000w" sizes="100vw" alt="" loading="lazy"></div></div></section>
+<section class="blk nuit" id="prestations"><div class="wrap">
+ <h2>Vos travaux</h2><p class="sous">Touchez une photo, la demande de devis se prépare toute seule.</p>
+ <div class="mos"><a class="t creation rv" href="#contact" data-p="Création de jardin"><span class="ph"><img class="" src="img/creation.jpg" srcset="img/creation-s.jpg 1200w, img/creation.jpg 2000w" sizes="(max-width:800px) 100vw, 50vw" alt="" loading="lazy"></span><span class="l"><strong>Création de jardin</strong><span>Plan, plantations, massifs, allées et pose de gazon.</span></span></a><a class="t terrasse rv" href="#contact" data-p="Terrasse ou pavage"><span class="ph"><img class="" src="img/terrasse.jpg" srcset="img/terrasse-s.jpg 1200w, img/terrasse.jpg 2000w" sizes="(max-width:800px) 100vw, 50vw" alt="" loading="lazy"></span><span class="l"><strong>Terrasses et pavage</strong><span>Terrasses, allées et pavage extérieur.</span></span></a><a class="t entretien rv" href="#contact" data-p="Entretien du jardin"><span class="ph"><img class="" src="img/entretien.jpg" srcset="img/entretien-s.jpg 1200w, img/entretien.jpg 2000w" sizes="(max-width:800px) 100vw, 50vw" alt="" loading="lazy"></span><span class="l"><strong>Entretien du jardin</strong><span>Tonte, débroussaillage, ramassage et broyage des végétaux.</span></span></a><a class="t haies rv" href="#contact" data-p="Haies"><span class="ph"><img class="" src="img/haies.jpg" srcset="img/haies-s.jpg 1200w, img/haies.jpg 2000w" sizes="(max-width:800px) 100vw, 50vw" alt="" loading="lazy"></span><span class="l"><strong>Haies</strong><span>Taille, entretien et plantation.</span></span></a><a class="t elagage rv" href="#contact" data-p="Élagage ou abattage"><span class="ph"><img class="" src="img/elagage.jpg" srcset="img/elagage-s.jpg 1200w, img/elagage.jpg 2000w" sizes="(max-width:800px) 100vw, 50vw" alt="" loading="lazy"></span><span class="l"><strong>Élagage et abattage</strong><span>Élagage, abattage et dessouchage.</span></span></a><a class="t arrosage rv" href="#contact" data-p="Arrosage"><span class="ph"><img class="" src="img/arrosage.jpg" srcset="img/arrosage-s.jpg 1200w, img/arrosage.jpg 2000w" sizes="(max-width:800px) 100vw, 50vw" alt="" loading="lazy"></span><span class="l"><strong>Arrosage et eau de pluie</strong><span>Arrosage automatique et récupération de l’eau de pluie.</span></span></a></div></div></section>
+<section class="blk" id="deroulement"><div class="wrap"><h2 class="rv">Comment se passe un chantier</h2>
  <ol class="eta"><li class="rv"><h3>Vous décrivez le terrain</h3><p>Par téléphone ou avec le formulaire. La commune et quelques photos suffisent pour commencer.</p></li>
  <li class="rv"><h3>Visite et devis écrit</h3><p>Vous savez ce qui sera fait et à quel prix avant le début des travaux.</p></li>
  <li class="rv"><h3>L'équipe réalise</h3><p>Les gros travaux d'abord, les plantations ensuite.</p></li>
  <li class="rv"><h3>Le terrain est rendu propre</h3><p>L'entretien peut continuer toute l'année si vous le souhaitez.</p></li></ol></div></section>
-<section class="equipe"><div><img class="" src="img/equipe.jpg" srcset="img/equipe-s.jpg 1200w, img/equipe.jpg 2000w" sizes="(max-width:800px) 100vw, 50vw" alt="" loading="lazy"></div><div class="tx rv"><h2>Une équipe installée à Pleurtuit</h2><p>Nordin Lakehal a créé Nordin Paysage en 2008. Avec son équipe, il aménage et entretient des jardins depuis Pleurtuit.</p><a class="btn vert" href="#contact">Parler de votre projet</a></div></section>
+<section class="equipe"><div><img class="" src="img/equipe.jpg" srcset="img/equipe-s.jpg 1200w, img/equipe.jpg 2000w" sizes="(max-width:800px) 100vw, 50vw" alt="" loading="lazy"></div><div class="tx rv"><h2>Une équipe installée à Pleurtuit</h2><p>Nordin Lakehal a créé l'entreprise en 2008. Elle est basée rue des Métiers et emploie trois à cinq personnes.</p><a class="btn vert" href="#contact">Parler de votre projet</a></div></section>
 <section class="blk" id="avis"><div class="wrap av"><h2>4,9<span>sur 5, d'après 21 avis Google</span></h2>
  <div><blockquote class="gr rv"><p>« L'élagage de deux chênes s'est parfaitement déroulé. Le terrain a été nettoyé et rendu comme s'il n'y avait pas eu de travaux. »</p><cite>Alain C., extrait de son avis Google</cite></blockquote>
  <div class="pt"><blockquote><p>« Après avoir sollicité plusieurs entreprises pour l'abattage d'une haie, j'ai choisi Nordin paysage et j'en suis ravi : devis compétitif, délais respectés, collaborateurs très sympas et à l'écoute et surtout travail efficace et particulièrement soigné. Merci beaucoup. »</p><cite>Yves C., avis Google</cite></blockquote>
@@ -169,6 +170,13 @@ all('[data-p]').forEach(function(a){a.addEventListener('click',function(){$('#ty
 if(!calme&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);e.target.classList.add('vu')}})},{threshold:.15});all('.rv').forEach(function(a){io.observe(a)});
  var px=all('.px'),pris=false;function suivre(){pris=false;px.forEach(function(i){var r=i.parentNode.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)i.style.transform='translate3d(0,'+(((r.top+r.height/2)-innerHeight/2)*-.07).toFixed(1)+'px,0) scale(1.14)'})}
  addEventListener('scroll',function(){if(!pris){pris=true;requestAnimationFrame(suivre)}},{passive:true});suivre()}else all('.rv').forEach(function(a){a.classList.add('vu')});
+// au défilement : la phrase s'éclaire mot à mot, puis la photo s'ouvre jusqu'aux bords
+var ph=$('#phrase'),mo=ph.querySelectorAll('span'),ou=$('#ouvre'),oc=ou.firstElementChild,at=false;
+function lire(){at=false;var h=innerHeight,r=ph.getBoundingClientRect(),k=(h*.86-r.top)/(h*.42+r.height*.55);
+ for(var i=0;i<mo.length;i++)mo[i].style.opacity=Math.max(.22,Math.min(1,.22+(k*mo.length-i)*.5));
+ var o=ou.getBoundingClientRect(),q=Math.max(0,Math.min(1,(h-o.top)/(h*.95)));q=1-Math.pow(1-q,2);
+ var x=(1-q)*(innerWidth<801?20:innerWidth*.2);oc.style.clipPath='inset('+((1-q)*12).toFixed(2)+'% '+x.toFixed(1)+'px round '+((1-q)*28).toFixed(1)+'px)';oc.firstElementChild.style.transform='scale('+(1.16-.16*q).toFixed(4)+')'}
+if(!calme){addEventListener('scroll',function(){if(!at){at=true;requestAnimationFrame(lire)}},{passive:true});addEventListener('resize',lire);lire()}
 $('#devis').addEventListener('submit',function(e){e.preventDefault();var pb=null;
  [['nom','Indiquez votre nom.'],['tl','Indiquez un numéro pour vous rappeler.']].forEach(function(c){var i=$('#'+c[0]),v=!i.value.trim();i.setAttribute('aria-invalid',v);$('#e-'+c[0]).textContent=v?c[1]:'';if(v&&!pb)pb=i});
  $('#ok').textContent=pb?'':"Maquette : rien n'est envoyé pour l'instant. Sur le site final, la demande vous arrivera directement.";if(pb)pb.focus()});
