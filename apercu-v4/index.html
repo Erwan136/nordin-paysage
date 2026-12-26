@@ -40,14 +40,14 @@ h3{font-size:1.4rem;line-height:1.2;letter-spacing:-.015em}
 [id]{scroll-margin-top:var(--e64)}#haut{scroll-margin-top:0}
 :focus-visible{outline:3px solid #6E8BFF;outline-offset:3px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 var(--e24);border:0;border-radius:999px;background:var(--jaune);color:#14251A;font:600 1.05rem var(--f);text-decoration:none;cursor:pointer}
-.btn:hover{background:#F8FD7D}.btn:active{transform:translateY(1px)}
-.btn.vert{background:var(--nuit);color:#fff}.btn.vert:hover{background:var(--vert)}
-.btn.clair{background:#ffffff26;color:#fff;box-shadow:inset 0 0 0 1px #ffffff99}.btn.clair:hover{background:#fff;color:var(--nuit)}
+.btn:active{transform:translateY(1px)}
+.btn.vert{background:var(--nuit);color:#fff}
+.btn.clair{background:#ffffff26;color:#fff;box-shadow:inset 0 0 0 1px #ffffff99}
 header{position:fixed;inset:0 0 auto;z-index:20;color:#fff;transition:background .2s,transform .3s cubic-bezier(.2,.7,.2,1)}header.haut{transform:translateY(-100%)}
 header .wrap{display:flex;align-items:center;gap:var(--e32);height:76px}
 header.plein{background:var(--nuit)}
 .logo{font-weight:600;font-size:1.3rem;letter-spacing:-.01em;text-decoration:none;margin-right:auto}
-nav{display:flex;gap:var(--e24)}nav a{text-decoration:none;padding:var(--e8) 0}nav a:hover{text-decoration:underline;text-underline-offset:6px}
+nav{display:flex;gap:var(--e24)}nav a{text-decoration:none;padding:var(--e8) 0}
 .tel{font-weight:600;text-decoration:none;white-space:nowrap}
 .mbtn{display:none}
 .plan{position:relative;overflow:hidden;background:#24382A;color:#fff;isolation:isolate}
@@ -82,8 +82,8 @@ blockquote{margin:0}cite{display:block;margin-top:var(--e16);font-style:normal;c
 .faq details p{padding:0 0 var(--e24);color:var(--gris);max-width:58ch}
 .fin::after{background:#0b160f8c}
 .ct{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(var(--e32),6vw,var(--e96));align-items:center}
-.gt{display:inline-block;font-size:clamp(1.9rem,3.6vw,3rem);font-weight:500;letter-spacing:-.02em;text-decoration:none;margin-top:var(--e24)}.gt:hover{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px}
-dl{margin:var(--e24) 0 0;display:grid;gap:var(--e8)}dl div{display:flex;gap:var(--e16)}dt{opacity:.75;min-width:64px}dd{margin:0;text-wrap:balance}
+.gt{display:inline-block;font-size:clamp(1.9rem,3.6vw,3rem);font-weight:500;letter-spacing:-.02em;text-decoration:none;margin-top:var(--e24)}
+dl{margin:var(--e24) 0 0;display:grid;gap:var(--e8)}dl div{display:flex;gap:var(--e16)}dt{opacity:.75;min-width:72px}dd{margin:0;text-wrap:balance}
 dd a{display:inline-block}
 form{background:#fff;color:var(--encre);border-radius:20px;padding:clamp(var(--e24),3vw,var(--e32));display:grid;gap:var(--e16)}
 .f2{display:grid;grid-template-columns:1fr 1fr;gap:var(--e16)}label{display:block;font-weight:500;font-size:.98rem;margin-bottom:var(--e8)}
@@ -93,20 +93,23 @@ select{appearance:none;-webkit-appearance:none;padding-right:calc(var(--e12) + 2
 footer{background:var(--nuit);color:#D3DDD5;padding:var(--e64) 0}footer .wrap{display:flex;flex-wrap:wrap;gap:var(--e24) var(--e64);justify-content:space-between}footer strong{color:#fff;font-weight:600;font-size:1.3rem}.bas{flex-basis:100%;font-size:.95rem;border-top:1px solid #ffffff2e;padding-top:var(--e24)}.bas summary{cursor:pointer;text-decoration:underline;text-underline-offset:5px;list-style:none;padding:var(--e4) 0}.bas p{margin-top:var(--e12);max-width:80ch}.bas2{flex-basis:100%;font-size:.95rem}
 input::placeholder{color:#6B776E}input[type=file]{padding:var(--e8)}::file-selector-button{margin-right:var(--e12);padding:var(--e8) var(--e16);border:0;border-radius:999px;background:var(--fond);color:var(--encre);font:500 .95rem var(--f)}
 .barre{display:none}
-/* travaux : une photo plein écran par ligne */
+/* travaux : des photos plein écran qu'on fait glisser, la page défile normalement */
 .intro.blk{padding-bottom:var(--e64)}
-.trv{position:relative;background:var(--nuit);color:#fff}.js .trv{height:calc(100svh + 6*42vh)}
-.colle{position:sticky;top:0;min-height:100svh;overflow:hidden;isolation:isolate;display:flex;align-items:flex-end}
-.fonds,.fonds picture{position:absolute;inset:0}.fonds{z-index:-2;background:#24382A}
-.fonds picture{clip-path:inset(100% 0 0 0)}.fonds .sous-on{z-index:1;clip-path:none}.fonds .on{z-index:2;clip-path:inset(0);transition:clip-path .8s cubic-bezier(.2,.7,.2,1)}
-.fonds img{transform:scale(1.08);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}.fonds .on img,.fonds .sous-on img{transform:none}
-.colle::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0e1c13e0 0,#0e1c13a6 34%,#0e1c1300 68%),linear-gradient(0deg,#0e1c1399 0,#0e1c1300 40%)}
-.liste{width:100%;padding-top:var(--e96);padding-bottom:clamp(32px,6vw,64px)}
-.t{display:block;width:fit-content;max-width:100%;color:#fff;text-decoration:none;padding:var(--e4) 0}
-.t strong{display:block;font-weight:500;font-size:clamp(1.65rem,min(4.6vw,8svh),5rem);line-height:1.08;letter-spacing:-.028em}
-.d{display:grid;font-size:1.1rem;line-height:1.45}.d>span{overflow:hidden;padding-bottom:var(--e12)}.d u{font-weight:600;text-underline-offset:5px;white-space:nowrap}
-.js .t strong{opacity:.55;transition:opacity .35s}.js .t.on strong,.t:focus-visible strong{opacity:1}
-.js .d{grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1),opacity .3s}.js .t.on .d{grid-template-rows:1fr;opacity:1}.js .d>span{min-height:0}.js .t:not(.on) .d>span{padding-bottom:0}.seg{display:none}
+.trv{background:var(--nuit);color:#fff}
+.colle{position:relative;min-height:100svh;overflow:hidden;isolation:isolate;display:flex;align-items:flex-end;touch-action:pan-y pinch-zoom}
+.js .colle{user-select:none;-webkit-user-select:none;cursor:grab}.js .colle.tire{cursor:grabbing}.colle.tire *{cursor:inherit}
+.fonds,.fonds picture{position:absolute;inset:0}.fonds{z-index:-2;background:#24382A}.fonds picture{overflow:hidden}.fonds picture:not(:first-child){visibility:hidden}
+.fonds img{-webkit-user-drag:none}
+.colle::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#0e1c13e0 0,#0e1c13a6 34%,#0e1c1300 68%),linear-gradient(0deg,#0e1c1399 0,#0e1c1300 40%)}
+.liste{position:relative;width:100%;padding-top:var(--e96);padding-bottom:clamp(32px,6vw,64px)}
+.t{width:fit-content;max-width:100%}
+.tn{display:block;padding:var(--e4) 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.tn strong{display:block;font-weight:500;font-size:clamp(1.65rem,min(4.6vw,8svh),5rem);line-height:1.08;letter-spacing:-.028em}
+.d{display:grid;font-size:1.1rem;line-height:1.45}.d>div{overflow:hidden}.dv{min-height:48px;margin:var(--e12) 0 var(--e16)}
+.js .tn strong{opacity:.55;transition:opacity .25s}.js .t.on strong,.tn:focus-visible strong{opacity:1}
+.js .d{grid-template-rows:0fr;visibility:hidden;opacity:0;transition:grid-template-rows .4s cubic-bezier(.2,.7,.2,1),opacity .3s,visibility 0s .3s}.js .t.on .d{grid-template-rows:1fr;visibility:visible;opacity:1;transition-delay:0s}.js .d>div{min-height:0}
+.cde{display:none}.js .cde{display:flex;gap:var(--e8);position:absolute;right:clamp(var(--e16),4vw,var(--e48));bottom:clamp(32px,6vw,64px)}.seg{display:none}
+.fl{display:grid;place-items:center;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:#0e1c1399;box-shadow:inset 0 0 0 1px #ffffff80;color:#fff;cursor:pointer;touch-action:manipulation}.fl svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.fl:active{transform:scale(.95)}.fl[aria-disabled=true]{opacity:.35;cursor:default}
 /* chantier : photo jusqu’au bord */
 .chant{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr)}
 .cph{position:sticky;top:0;height:100svh;overflow:hidden}
@@ -123,7 +126,7 @@ input::placeholder{color:#6B776E}input[type=file]{padding:var(--e8)}::file-selec
 .et{display:grid;gap:var(--e16)}form,.et{grid-template-columns:minmax(0,1fr)}.ct>*{min-width:0}form :is(p,label,button,h3,span),dd{overflow-wrap:anywhere}.js .et{display:none}.js .et.on{display:grid;animation:etape .35s cubic-bezier(.2,.7,.2,1)}@keyframes etape{from{opacity:0;transform:translateX(16px)}}
 .qs{font-size:1.4rem;font-weight:500;line-height:1.2;letter-spacing:-.015em;outline:0}
 .tus{display:none}.js .tus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--e12)}.js .sj,html:not(.js) :is(.tx,.fh p,.jauge,.ch,[data-va]){display:none}
-.tu{display:flex;flex-direction:column;justify-content:flex-start;padding:0;border:0;background:none;color:inherit;font:500 1rem/1.25 var(--f);text-align:left;cursor:pointer;border-radius:12px}.tu img{aspect-ratio:1;height:auto;border-radius:12px;transition:filter .2s}.tu span{display:block;margin-top:var(--e8)}.tu:hover img{filter:brightness(1.12)}.tu:active{transform:scale(.98)}
+.tu{display:flex;flex-direction:column;justify-content:flex-start;padding:0;border:0;background:none;color:inherit;font:500 1rem/1.25 var(--f);text-align:left;cursor:pointer;border-radius:12px}.tu img{aspect-ratio:1;height:auto;border-radius:12px;transition:filter .2s}.tu span{display:block;margin-top:var(--e8)}.tu:active{transform:scale(.98)}
 .tu[aria-pressed=true] img{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--vert)}
 .tx{justify-self:start;padding:var(--e8) 0;border:0;background:none;color:var(--encre);font:500 1rem var(--f);text-align:left;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .ch{display:flex;align-items:center;gap:var(--e16)}.ch span{font-weight:500}
@@ -141,25 +144,33 @@ input::placeholder{color:#6B776E}input[type=file]{padding:var(--e8)}::file-selec
  .chenes .wrap{gap:var(--e32);padding-top:var(--e128)}.chenes>img{object-position:30% 50%}
  .barre{display:grid;grid-template-columns:1.3fr 1fr;gap:var(--e8);position:fixed;inset:auto 0 0;z-index:15;padding:var(--e8) var(--e16) calc(var(--e8) + env(safe-area-inset-bottom));background:var(--nuit)}
  .barre{transition:transform .3s cubic-bezier(.2,.7,.2,1)}.barre.cache{transform:translateY(110%)}.barre .btn{min-height:50px;padding:0 var(--e8)}.barre .vert{background:#fff;color:var(--nuit)}
- .js .trv{height:calc(100svh + 6*36vh)}.liste{padding-bottom:calc(var(--e96) + env(safe-area-inset-bottom))}.d{font-size:1.05rem}.t strong{font-size:min(2.6rem,11vw)}
- .js .liste{display:grid}.js .t{grid-area:1/1;align-self:end;visibility:hidden;opacity:0;transform:translateY(16px);transition:opacity .3s,transform .5s cubic-bezier(.2,.7,.2,1),visibility 0s .3s}.js .t.on{visibility:visible;opacity:1;transform:none;transition-delay:.12s,.12s,0s}
- .js .t .d{grid-template-rows:1fr;opacity:1;margin-top:var(--e8);max-width:32ch}.d u{display:block;margin-top:var(--e8)}
- .js .seg{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--e4);margin-top:var(--e8)}.seg i{height:3px;border-radius:3px;background:#ffffff59;transition:background .3s}.seg .la{background:var(--jaune)}
- .colle::after{background:linear-gradient(0deg,#0e1c13f5 0,#0e1c13d9 26%,#0e1c1300 62%)}
  .chant,.faq{grid-template-columns:minmax(0,1fr)}.cph{position:static;height:96vw}.cht,.fq{padding:var(--e64) var(--e16)}.eta li{grid-template-columns:var(--e32) 1fr;padding:var(--e24) 0}
  .fph{height:80vw;order:-1}.pt blockquote+blockquote{margin-top:0}.tus{gap:var(--e8)}.tu{font-size:.92rem}.fh h3{font-size:1.25rem}#pas{font-size:.92rem}
  h2{font-size:2.15rem}.blk{padding:var(--e64) 0}
  .fin{background:var(--nuit)}.fin>img,.fin::after{display:none}.fin.blk{padding-bottom:var(--e64)}footer{border-top:1px solid #ffffff2e;padding-top:var(--e32)}
 }
 @media (max-width:350px){.js .tus{grid-template-columns:repeat(2,minmax(0,1fr))}form{padding:var(--e16)}}
+/* téléphone : un seul titre à la fois */
+@media (max-width:800px),(max-height:480px){
+ .liste{padding-bottom:calc(var(--e96) + env(safe-area-inset-bottom))}.d{font-size:1.05rem}.tn strong{font-size:min(2.6rem,11vw)}
+ .js .liste{display:grid}.js .t{grid-area:1/1;align-self:end;visibility:hidden;opacity:0;transition:opacity .2s,visibility 0s .2s}.js .t.on{visibility:visible;opacity:1;transition-delay:0s}
+ .js .t .d{grid-template-rows:1fr;transition:none;margin-top:var(--e4);max-width:32ch}
+ .js .cde{position:static;align-items:center;margin-top:var(--e16)}.js .seg{display:grid;flex:1;grid-template-columns:repeat(6,1fr);gap:var(--e4);margin-right:var(--e8)}.seg i{height:3px;border-radius:3px;background:#ffffff59;transition:background .2s}.seg .la{background:var(--jaune)}.fl{width:48px;height:48px}
+ .colle::after{background:linear-gradient(0deg,#0e1c13f5 0,#0e1c13d9 26%,#0e1c1300 62%)}
+}
+/* la barre du bas porte déjà le bouton Devis */
+@media (max-width:800px){.js .dv{display:none}}
 /* téléphone tourné */
 @media (max-height:480px) and (orientation:landscape){
  h1{font-size:clamp(2.4rem,15svh,3.4rem)}.acc{margin-top:var(--e12)}.rang{margin-top:var(--e8)}.hero .wrap{padding-top:var(--e64)}
- .liste{padding-top:var(--e64);padding-bottom:var(--e16)}.t{padding:0}.t strong{font-size:min(8svh,2rem)}.d{font-size:1rem}
+ .liste{padding-top:var(--e64);padding-bottom:var(--e16)}.tn strong{font-size:2rem}.d{font-size:1rem}.js .cde{margin-top:var(--e4)}.dv{min-height:44px;margin:var(--e8) 0 0}
+ .colle::after{background:linear-gradient(0deg,#0e1c13f5 0,#0e1c13b3 60%,#0e1c1333 100%)}
 }
-@media (max-height:480px) and (max-width:800px) and (orientation:landscape){.liste{padding-bottom:calc(var(--e64) + var(--e24))}.t strong{font-size:2rem}.hero .wrap{padding-bottom:calc(var(--e64) + var(--e16))}
- .colle::after{background:linear-gradient(0deg,#0e1c13f5 0,#0e1c13b3 60%,#0e1c1333 100%)}}
+@media (max-height:480px) and (max-width:800px) and (orientation:landscape){.liste{padding-bottom:calc(var(--e64) + var(--e16))}.hero .wrap{padding-bottom:calc(var(--e64) + var(--e16))}}
 @media (max-width:420px){.f2{grid-template-columns:minmax(0,1fr)}}
+/* zones faciles à toucher */
+@media (pointer:coarse){.logo,dd a,footer p a,.bas summary,.tx{padding-top:var(--e8);padding-bottom:var(--e8)}dd a,footer p a{display:inline-block;margin:calc(-1*var(--e8)) 0}dl{gap:var(--e16)}.bas summary,.tx{padding-top:var(--e12);padding-bottom:var(--e12)}}
+@media (hover:hover){.btn:hover{background:#F8FD7D}.btn.vert:hover{background:var(--vert)}.btn.clair:hover{background:#fff;color:var(--nuit)}nav a:hover{text-decoration:underline;text-underline-offset:6px}.gt:hover{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px}.tu:hover img{filter:brightness(1.12)}.t:not(.on) .tn:hover strong{opacity:.75}.fl:not([aria-disabled=true]):hover{background:#fff;color:var(--nuit)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 .hero>picture{background:url(data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABQBQCdASogABUAPsVQo0unpKOhsAwA8BiJQBOgAvS//+2doZo/Ioakjk8mbzHv3mp/VlAA/e81rIX3/soTMuPQcCqZ2I9blmpihlocXk6pb3wx4cQbGEzqfjYVnlPMsmlTI4I77JcwODQQeVxE58V+bgJ0i5Sg3rg3pOBGKlrSqwDkiLHD2WGra+9p5YBwYeAAAA==) 50%/cover}@media (max-width:800px){.hero>picture{background-image:url(data:image/webp;base64,UklGRiQBAABXRUJQVlA4IBgBAACwCACdASogADQAPtFUo0uoJKMhsBgMAQAaCUAV4jcgQdJHdyF8z6B98P97ujDf6eogmWh2KKouq/LoGWAsH+6vLAxK/IUj5jB7Ixk2HAAA/fpCFSoEariXKDDWgWtsUI/NwbHlVLoQyiO7nW5ToI6o58/p4OfBGLwSaPuI2xD7SWqMyJOey1p+kD6/HiM6N6iBmj5Mzw0qIoslEHlVxWtUH0r3+1mujdGGZ8URVkxu4Tq/p1kWi+x5A7uM45hlzGiy7xx3UgPc2Ud1pHsGbiwEV/uECEW60DO6SQpDpjf/AA7ieKikTxwFgIzp4MW/cZYspz5J/8hTwrG4fgLD466A1vfmbbyP4qBdCAttodHOeMt+CmgzAAAA)}}img.panne{visibility:hidden}
 </style>
@@ -174,9 +185,9 @@ input::placeholder{color:#6B776E}input[type=file]{padding:var(--e8)}::file-selec
  <div class="rang"><a class="btn" href="#contact">Demander un devis</a><a class="note" href="#avis">4,9 sur 5, 21 avis Google</a></div></div></section>
 <section class="nuit dire"><div class="ouvre" id="ouvre"><div class="ouvre-c"><img src="img/large-m.webp?v=3" srcset="img/large-s.webp?v=3 760w, img/large-m.webp?v=3 1200w, img/large.webp?v=3 2000w" sizes="100vw" alt="Maison en pierre aux volets blancs, avec agapanthes et hortensias derrière un muret" loading="lazy" decoding="async"></div></div></section>
 <section class="blk nuit intro" id="prestations"><div class="wrap">
- <h2>Vos travaux</h2><p class="sous">Nordin Lakehal et son équipe interviennent à Pleurtuit et dans les communes voisines. Touchez ce qu’il vous faut, la demande de devis se prépare toute seule.</p>
+ <h2>Vos travaux</h2><p class="sous">Nordin Lakehal et son équipe interviennent à Pleurtuit et dans les communes voisines. Choisissez vos travaux : le formulaire de devis sera déjà commencé.</p>
 </div></section>
-<section class="trv" id="travaux" aria-label="Choisir ses travaux"><div class="colle"><div class="fonds" aria-hidden="true"><picture class="on"><source media="(max-width:800px)" srcset="img/p-creation-tel.webp?v=3"><img src="img/p-creation-m.webp?v=3" srcset="img/p-creation-m.webp?v=3 1280w, img/p-creation.webp?v=3 1920w" sizes="100vw" alt="" loading="lazy" decoding="async"></picture><picture class=""><source media="(max-width:800px)" srcset="img/p-terrasse-tel.webp?v=3"><img src="img/p-terrasse-m.webp?v=3" srcset="img/p-terrasse-m.webp?v=3 1280w, img/p-terrasse.webp?v=3 1920w" sizes="100vw" alt="" loading="lazy" decoding="async"></picture><picture class=""><source media="(max-width:800px)" srcset="img/p-entretien-tel.webp?v=3"><img src="img/p-entretien-m.webp?v=3" srcset="img/p-entretien-m.webp?v=3 1280w, img/p-entretien.webp?v=3 1920w" sizes="100vw" alt="" loading="lazy" decoding="async"></picture><picture class=""><source media="(max-width:800px)" srcset="img/p-haies-tel.webp?v=3"><img src="img/p-haies-m.webp?v=3" srcset="img/p-haies-m.webp?v=3 1280w, img/p-haies.webp?v=3 1920w" sizes="100vw" alt="" loading="lazy" decoding="async"></picture><picture class=""><source media="(max-width:800px)" srcset="img/p-elagage-tel.webp?v=3"><img src="img/p-elagage-m.webp?v=3" srcset="img/p-elagage-m.webp?v=3 1280w, img/p-elagage.webp?v=3 1920w" sizes="100vw" alt="" loading="lazy" decoding="async"></picture><picture class=""><source media="(max-width:800px)" srcset="img/p-arrosage-tel.webp?v=3"><img src="img/p-arrosage-m.webp?v=3" srcset="img/p-arrosage-m.webp?v=3 1280w, img/p-arrosage.webp?v=3 1920w" sizes="100vw" alt="" loading="lazy" decoding="async"></picture></div><div class="wrap liste"><a class="t" href="#contact" data-p="Création de jardin"><strong>Création de jardin</strong><span class="d"><span>Plan, plantations, massifs, allées et pose de gazon. <u>Demander un devis</u></span></span></a><a class="t" href="#contact" data-p="Terrasse ou pavage"><strong>Terrasses et pavage</strong><span class="d"><span>Terrasses, allées et pavage extérieur. <u>Demander un devis</u></span></span></a><a class="t" href="#contact" data-p="Entretien du jardin"><strong>Entretien du jardin</strong><span class="d"><span>Tonte, débroussaillage, broyage des végétaux. <u>Demander un devis</u></span></span></a><a class="t" href="#contact" data-p="Haies"><strong>Haies</strong><span class="d"><span>Taille, entretien et plantation. <u>Demander un devis</u></span></span></a><a class="t" href="#contact" data-p="Élagage ou abattage"><strong>Élagage et abattage</strong><span class="d"><span>Élagage, abattage et dessouchage. <u>Demander un devis</u></span></span></a><a class="t" href="#contact" data-p="Arrosage"><strong>Arrosage et eau de pluie</strong><span class="d"><span>Arrosage automatique et récupération de l’eau de pluie. <u>Demander un devis</u></span></span></a><div class="seg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div></section>
+<section class="trv" id="travaux" aria-label="Choisir ses travaux"><div class="colle"><div class="fonds" aria-hidden="true"><picture class="on"><source media="(max-width:800px)" srcset="img/p-creation-tel.webp?v=3"><img src="img/p-creation-m.webp?v=3" srcset="img/p-creation-m.webp?v=3 1280w, img/p-creation.webp?v=3 1920w" sizes="100vw" alt="" loading="lazy" decoding="async"></picture><picture class=""><source media="(max-width:800px)" srcset="img/p-terrasse-tel.webp?v=3"><img src="img/p-terrasse-m.webp?v=3" srcset="img/p-terrasse-m.webp?v=3 1280w, img/p-terrasse.webp?v=3 1920w" sizes="100vw" alt="" loading="lazy" decoding="async"></picture><picture class=""><source media="(max-width:800px)" srcset="img/p-entretien-tel.webp?v=3"><img src="img/p-entretien-m.webp?v=3" srcset="img/p-entretien-m.webp?v=3 1280w, img/p-entretien.webp?v=3 1920w" sizes="100vw" alt="" loading="lazy" decoding="async"></picture><picture class=""><source media="(max-width:800px)" srcset="img/p-haies-tel.webp?v=3"><img src="img/p-haies-m.webp?v=3" srcset="img/p-haies-m.webp?v=3 1280w, img/p-haies.webp?v=3 1920w" sizes="100vw" alt="" loading="lazy" decoding="async"></picture><picture class=""><source media="(max-width:800px)" srcset="img/p-elagage-tel.webp?v=3"><img src="img/p-elagage-m.webp?v=3" srcset="img/p-elagage-m.webp?v=3 1280w, img/p-elagage.webp?v=3 1920w" sizes="100vw" alt="" loading="lazy" decoding="async"></picture><picture class=""><source media="(max-width:800px)" srcset="img/p-arrosage-tel.webp?v=3"><img src="img/p-arrosage-m.webp?v=3" srcset="img/p-arrosage-m.webp?v=3 1280w, img/p-arrosage.webp?v=3 1920w" sizes="100vw" alt="" loading="lazy" decoding="async"></picture></div><div class="wrap liste"><div class="t"><button type="button" class="tn"><strong>Création de jardin</strong></button><div class="d"><div><p>Plan, plantations, massifs, allées et pose de gazon.</p><a class="btn dv" href="#contact" data-p="Création de jardin">Demander un devis</a></div></div></div><div class="t"><button type="button" class="tn"><strong>Terrasses et pavage</strong></button><div class="d"><div><p>Terrasses, allées et pavage extérieur.</p><a class="btn dv" href="#contact" data-p="Terrasse ou pavage">Demander un devis</a></div></div></div><div class="t"><button type="button" class="tn"><strong>Entretien du jardin</strong></button><div class="d"><div><p>Tonte, débroussaillage, broyage des végétaux.</p><a class="btn dv" href="#contact" data-p="Entretien du jardin">Demander un devis</a></div></div></div><div class="t"><button type="button" class="tn"><strong>Haies</strong></button><div class="d"><div><p>Taille, entretien et plantation.</p><a class="btn dv" href="#contact" data-p="Haies">Demander un devis</a></div></div></div><div class="t"><button type="button" class="tn"><strong>Élagage et abattage</strong></button><div class="d"><div><p>Élagage, abattage et dessouchage.</p><a class="btn dv" href="#contact" data-p="Élagage ou abattage">Demander un devis</a></div></div></div><div class="t"><button type="button" class="tn"><strong>Arrosage et eau de pluie</strong></button><div class="d"><div><p>Arrosage automatique et récupération de l’eau de pluie.</p><a class="btn dv" href="#contact" data-p="Arrosage">Demander un devis</a></div></div></div><div class="cde"><div class="seg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><button type="button" class="fl av" aria-label="Travaux précédents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="fl ap" aria-label="Travaux suivants"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div></section>
 <section class="chant" id="deroulement"><div class="cph"><img src="img/equipe-m.webp?v=3" srcset="img/equipe-s.webp?v=3 760w, img/equipe-m.webp?v=3 1200w, img/equipe.webp?v=3 1613w" sizes="(max-width:800px) 100vw, 48vw" alt="Ouvrier posant des pavés sur une allée" loading="lazy" decoding="async"></div><div class="cht"><h2>Comment se passe un chantier</h2>
  <ol class="eta"><li><h3>Vous décrivez le terrain</h3><p>Par téléphone ou avec le formulaire. La commune et quelques photos suffisent pour commencer.</p></li>
  <li><h3>Visite et devis écrit</h3><p>Vous savez ce qui sera fait et à quel prix avant le début des travaux.</p></li>
@@ -224,17 +235,48 @@ function ent(){var y=scrollY;hd.classList.toggle('plein',y>40);
  if(Math.abs(y-av)>6||y<40){hd.classList.toggle('haut',y>av&&y>innerHeight*.6&&!n.classList.contains('open')&&!hd.contains(document.activeElement));av=y}}
 addEventListener('scroll',ent,{passive:true});ent();
 if('IntersectionObserver' in window){new IntersectionObserver(function(e){$('.barre').classList.toggle('cache',e[0].isIntersecting)},{rootMargin:'0px 0px -35% 0px'}).observe($('#contact'))}
-// travaux : la photo plein écran suit la ligne qu'on lit, qu'on survole ou qu'on atteint au clavier
-var tr=$('.trv'),li=all('.t'),pi=all('.fonds picture'),sg=all('.seg i'),act=0,souris=matchMedia('(hover:hover)');
-function choisir(k){if(k===act)return;pi.forEach(function(i){i.classList.remove('sous-on')});pi[act].classList.remove('on');pi[act].classList.add('sous-on');pi[k].classList.add('on');li[act].classList.remove('on');li[k].classList.add('on');sg[act].classList.remove('la');sg[k].classList.add('la');act=k}
-li[0].classList.add('on');sg[0].classList.add('la');
+// travaux : on change de photo en glissant (doigt ou souris), avec les flèches ou la liste. Le défilement de la page n'y touche pas.
+var co=$('.colle'),li=all('.t'),pi=all('.fonds picture'),sg=all('.seg i'),der=li.length-1,fl=all('.fl'),act=-1,pos=0,vit=0,but=0,saut=null,anim=0;
 // les photos se chargent toutes un peu avant, pour ne jamais découvrir un cadre vide
-if('IntersectionObserver' in window){var ch=new IntersectionObserver(function(e){if(e[0].isIntersecting){ch.disconnect();pi.forEach(function(i){i.lastElementChild.loading='eager'})}},{rootMargin:'150% 0px'});ch.observe(tr)}
-var parti=0;li.forEach(function(a,k){a.addEventListener('focus',function(){if(a.matches(':focus-visible'))choisir(k)});a.addEventListener('mousemove',function(e){if(souris.matches&&(e.movementX||e.movementY)){parti=scrollY;choisir(k)}})});
-function reperer(){var r=tr.getBoundingClientRect(),d=r.height-innerHeight;if(d<9||r.top>innerHeight||r.bottom<0)return;if(parti&&Math.abs(scrollY-parti)<innerHeight*.15)return;parti=0;choisir(Math.max(0,Math.min(5,Math.floor(-r.top/d*6))))}
+if('IntersectionObserver' in window){var ch=new IntersectionObserver(function(e){if(e[0].isIntersecting){ch.disconnect();pi.forEach(function(i){i.lastElementChild.loading='eager'})}},{rootMargin:'150% 0px'});ch.observe(co)}
+function poser(){pi.forEach(function(p,k){
+  // un saut de plusieurs photos se joue comme un simple passage de l'une à l'autre
+  var x=!saut?k-pos:k===saut.vers?k-pos:k===saut.de?saut.vers-saut.sens-pos:9,v=Math.abs(x)<1;
+  p.style.visibility=v?'visible':'hidden';if(v){p.style.transform='translate3d('+(x*100).toFixed(3)+'%,0,0)';p.lastElementChild.style.transform='translate3d('+(-x*14).toFixed(3)+'%,0,0)'}})}
+function montrer(k){if(k===act)return;act=k;li.forEach(function(t,i){t.classList.toggle('on',i===k);t.firstElementChild.setAttribute('aria-pressed',i===k);sg[i].classList.toggle('la',i===k)});fl[0].setAttribute('aria-disabled',k===0);fl[1].setAttribute('aria-disabled',k===der)}
+// ressort sans rebond : il repart toujours de la position et de la vitesse du moment
+function ressort(){var t0=performance.now();cancelAnimationFrame(anim);anim=requestAnimationFrame(function pas(t){var d=Math.min(.05,Math.max(0,(t-t0)/1000)),w=15,e=pos-but,b=vit+w*e,x=Math.exp(-w*d);t0=t;pos=but+(e+b*d)*x;vit=(vit-w*b*d)*x;
+  if(Math.abs(pos-but)<.0005&&Math.abs(vit)<.01){pos=but;vit=0;saut=null;anim=0}else anim=requestAnimationFrame(pas);poser()})}
+function aller(k){k=Math.max(0,Math.min(der,k));if(k===but&&!anim&&pos===but)return;var de=act,s=k>de?1:-1;if(k!==de&&Math.abs(k-de)>1){saut={de:de,vers:k,sens:s};pos=k-s;vit=0}else if(k!==but)saut=null;but=k;montrer(k);if(calme){pos=k;saut=null;poser()}else ressort()}
+montrer(0);poser();
+li.forEach(function(t,k){t.firstElementChild.addEventListener('click',function(){aller(k)})});
+// au doigt, la flèche répond au lever : juste après un glissement, Chrome avale parfois le clic
+fl.forEach(function(b,i){var d=i?1:-1,vu=-9999;b.addEventListener('pointerup',function(e){if(e.pointerType==='mouse'||bouge)return;vu=e.timeStamp;aller(act+d)});b.addEventListener('click',function(e){if(e.timeStamp-vu>700)aller(act+d)})});
+co.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();aller(act+(e.key==='ArrowRight'?1:-1))}});
+// le geste : la photo suit le doigt, puis file vers la suivante selon son élan
+var g=null,bouge=false;
+co.addEventListener('dragstart',function(e){e.preventDefault()});
+co.addEventListener('pointerdown',function(e){bouge=false;if(!e.isPrimary||e.button){g=null;return}g={id:e.pointerId,x:e.clientX,y:e.clientY,h:[]}});
+co.addEventListener('pointermove',function(e){if(!g||e.pointerId!==g.id)return;var dx=e.clientX-g.x,dy=e.clientY-g.y,l=co.clientWidth;
+ if(!g.ok){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){g=null;return}if(Math.abs(dx)<8)return;
+  g.ok=bouge=true;g.x=e.clientX;dx=0;cancelAnimationFrame(anim);anim=0;saut=null;g.p=pos;g.k=act;try{co.setPointerCapture(e.pointerId)}catch(x){}co.classList.add('tire')}
+ var p=g.p-dx/l,o=p<0?p:p>der?p-der:0;if(o)p=p-o+o*.55/(1+.55*Math.abs(o));
+ pos=p;vit=0;g.h.push([e.timeStamp,p]);while(g.h.length>2&&e.timeStamp-g.h[0][0]>90)g.h.shift();
+ montrer(Math.max(0,Math.min(der,Math.round(p))));poser()});
+function lacher(e){if(!g||e.pointerId!==g.id)return;var q=g;g=null;if(!q.ok)return;co.classList.remove('tire');
+ var a=q.h[0],z=q.h[q.h.length-1],v=e.type==='pointerup'&&a&&z[0]>a[0]&&e.timeStamp-z[0]<80?(z[1]-a[1])/(z[0]-a[0])*1000:0;
+ // un quart d'écran suffit pour changer de photo, sauf si le doigt est reparti en arrière
+ var m=pos-q.k,n1=Math.round(pos+v*.25);if(n1===q.k&&Math.abs(m)>.22&&v*m>=0)n1+=m>0?1:-1;
+ setTimeout(function(){bouge=false},80);
+ but=Math.max(0,q.k-1,Math.min(der,q.k+1,n1));vit=Math.max(-6,Math.min(6,v));montrer(but);if(calme){pos=but;poser()}else ressort()}
+['pointerup','pointercancel'].forEach(function(t){co.addEventListener(t,lacher)});
+// un glissement qui finit sur un bouton ne l'actionne pas
+co.addEventListener('click',function(e){if(bouge){bouge=false;e.preventDefault();e.stopPropagation()}},true);
+// pavé tactile : deux doigts à l'horizontale. La molette verticale reste à la page.
+var rl=0,rt=0;co.addEventListener('wheel',function(e){if(e.ctrlKey||Math.abs(e.deltaX)<=Math.abs(e.deltaY)*1.5)return;e.preventDefault();var t=e.timeStamp;if(t-rt>180)rl=0;rt=t;if(rl===null)return;rl+=e.deltaX;if(Math.abs(rl)>30){aller(act+(rl>0?1:-1));rl=null}},{passive:false});
 // au défilement : la photo s'ouvre jusqu'aux bords
 var ou=$('#ouvre'),oc=ou.firstElementChild,at=false;
-function lire(){at=false;reperer();if(calme)return;var h=innerHeight,o=ou.getBoundingClientRect(),q=Math.max(0,Math.min(1,(h-o.top)/(h*.95)));q=1-Math.pow(1-q,2);
+function lire(){at=false;if(calme)return;var h=innerHeight,o=ou.getBoundingClientRect(),q=Math.max(0,Math.min(1,(h-o.top)/(h*.95)));q=1-Math.pow(1-q,2);
  var x=(1-q)*(innerWidth<801?16:innerWidth*.2);oc.style.clipPath='inset('+((1-q)*12).toFixed(2)+'% '+x.toFixed(1)+'px round '+((1-q)*28).toFixed(1)+'px)';oc.firstElementChild.style.transform='scale('+(1.16-.16*q).toFixed(4)+')'}
 addEventListener('scroll',function(){if(!at){at=true;requestAnimationFrame(lire)}},{passive:true});addEventListener('resize',lire);lire();
 // devis : une question à la fois, la précision demandée change avec les travaux
@@ -244,7 +286,10 @@ function etape(n,vise){pas.forEach(function(e){e.classList.toggle('on',+e.datase
  if(vise){var t=f.getBoundingClientRect().top;if(t<0||t>innerHeight*.6)f.scrollIntoView({block:'start'})}}
 function prendre(v){ty.value=v;$('#l-pre').textContent=Q[v];$('#choix').textContent=v==='Autre'?'Autre demande':v;all('.tu').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===v)})}
 all('[data-t]').forEach(function(b){if(b.classList.contains('tu'))b.setAttribute('aria-pressed',false);b.addEventListener('click',function(){prendre(b.dataset.t);etape(2,true)})});
-all('[data-p]').forEach(function(a){a.addEventListener('click',function(e){prendre(a.dataset.p);etape(2);if(innerWidth<801){e.preventDefault();f.scrollIntoView({block:'start'})}})});
+function versDevis(v,e){prendre(v);etape(2);if(innerWidth<801){e.preventDefault();f.scrollIntoView({block:'start'})}}
+all('[data-p]').forEach(function(a){a.addEventListener('click',function(e){versDevis(a.dataset.p,e)})});
+// téléphone : le bouton Devis du bas reprend les travaux affichés à l'écran
+$('.barre .vert').addEventListener('click',function(e){var r=co.getBoundingClientRect();if(r.top<innerHeight*.5&&r.bottom>innerHeight*.5)versDevis(li[act].querySelector('[data-p]').dataset.p,e)});
 all('[data-va]').forEach(function(b){b.addEventListener('click',function(){etape(+b.dataset.va,true)})});
 // retour sur la page : le navigateur remet les réponses, on remet l'étape
 var nav=performance.getEntriesByType('navigation')[0],avant=history.state;if(avant&&avant.pas>1&&nav&&nav.type==='back_forward')addEventListener('load',function(){setTimeout(function(){prendre(avant.t);etape(avant.pas)},0)});
@@ -260,6 +305,13 @@ f.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.closest('[
 f.addEventListener('submit',function(e){e.preventDefault();var pb=null;
  Object.keys(regles).forEach(function(id){var m=regles[id]($('#'+id).value);dire(id,m);if(m){var i=$('#'+id);i.classList.remove('secoue');void i.offsetWidth;i.classList.add('secoue');if(!pb)pb=i}});
  $('#ok').textContent=pb?'':'Maquette : rien n’est envoyé pour l’instant. Sur le site final, la demande vous arrivera directement.';if(pb)pb.focus()});
+
+// menu du téléphone : il se referme si on touche ailleurs ou si on fait défiler la page
+var mo=0;b.addEventListener('click',function(){mo=scrollY});
+var mf=-9999;document.addEventListener('pointerdown',function(e){if(n.classList.contains('open')&&!hd.contains(e.target)){mf=e.timeStamp;menu(false)}});
+// l'appui qui ferme le menu n'ouvre pas le lien qui se trouve dessous
+document.addEventListener('click',function(e){if(e.timeStamp-mf<700&&!hd.contains(e.target)){mf=-9999;e.preventDefault();e.stopPropagation()}},true);
+addEventListener('scroll',function(){if(n.classList.contains('open')&&Math.abs(scrollY-mo)>60)menu(false)},{passive:true});
 })();
 </script>
 </body>
