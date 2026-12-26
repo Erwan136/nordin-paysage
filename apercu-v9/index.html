@@ -73,7 +73,10 @@ label{font-weight:700;margin:14px 0 6px}
 input,textarea{width:100%;min-height:52px;padding:10px 14px;border:1px solid #6d806c;border-radius:4px;background:#F4F7F1;color:var(--nuit);font:400 17px Brico,Arial,sans-serif}
 textarea{min-height:120px;resize:vertical}
 .err{color:#A3200F;font-size:.95rem}
-form .btn{align-self:flex-start;margin-top:20px;background:var(--nuit);color:#F2F5EF}
+.fin{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.appel{display:inline-flex;align-items:center;min-height:48px;padding:0 15px;border:1px solid #6d806c;border-radius:4px;font-weight:600;font-size:1rem;text-decoration:none}
+.appel:active{background:#c9d4c1}
+form .btn{background:var(--nuit);color:#F2F5EF}
 form .btn:hover{background:#24402e}form .btn:active{background:#0b160f}
 .ok{margin-top:12px}
 footer{padding:24px var(--marge) calc(40px + env(safe-area-inset-bottom));font-size:.9rem;overflow-wrap:break-word;background:var(--nuit);color:#F2F5EF}
@@ -119,7 +122,7 @@ h1{font-size:clamp(3rem,8vw,7rem)}
 <form id="devis" novalidate><label for="nom">Nom</label><input id="nom" autocomplete="name" maxlength="80"><p class="err" id="e-nom"></p>
 <label for="tl">Téléphone</label><input id="tl" type="tel" autocomplete="tel" maxlength="30"><p class="err" id="e-tl"></p>
 <label for="msg">Votre projet en quelques mots</label><textarea id="msg" maxlength="2000"></textarea>
-<button class="btn" type="submit">Envoyer ma demande</button><p class="ok" id="ok" role="status"></p></form>
+<div class="fin"><button class="btn" type="submit">Envoyer ma demande</button><a class="appel" href="tel:+33299582267">Appeler</a></div><p class="ok" id="ok" role="status"></p></form>
 </section>
 </main>
 <footer><p><strong>Nordin Paysage</strong>, paysagiste à Pleurtuit depuis 2008. 2 bis rue des Métiers, 35730 Pleurtuit. <a href="tel:+33299582267">02 99 58 22 67</a></p>

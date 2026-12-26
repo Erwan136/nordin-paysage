@@ -56,7 +56,7 @@ body=f'''<body>
 <form id="devis" novalidate><label for="nom">Nom</label><input id="nom" autocomplete="name" maxlength="80"><p class="err" id="e-nom"></p>
 <label for="tl">Téléphone</label><input id="tl" type="tel" autocomplete="tel" maxlength="30"><p class="err" id="e-tl"></p>
 <label for="msg">Votre projet en quelques mots</label><textarea id="msg" maxlength="2000"></textarea>
-<button class="btn" type="submit">Envoyer ma demande</button><p class="ok" id="ok" role="status"></p></form>
+<div class="fin"><button class="btn" type="submit">Envoyer ma demande</button><a class="appel" href="tel:+33299582267">Appeler</a></div><p class="ok" id="ok" role="status"></p></form>
 </section>
 </main>
 <footer><p><strong>Nordin Paysage</strong>, paysagiste à Pleurtuit depuis 2008. 2 bis rue des Métiers, 35730 Pleurtuit. {TEL}</p>
