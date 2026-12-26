@@ -104,3 +104,10 @@ html{overflow-x:clip}
 .logo{min-width:0;overflow:hidden;font-size:min(1.25rem,5.4vw)}
 .tel{font-size:min(1.0625rem,4.5vw)}
 header{gap:min(32px,3vw)}
+blockquote{justify-content:flex-start}
+blockquote h3{margin:0;font-size:1.15rem;line-height:1.25}
+blockquote cite{margin-top:auto}
+.rep{order:1;flex-basis:100%}
+.tete .lien{order:2}
+.tete{justify-content:flex-start;column-gap:24px}
+.eq{margin-top:8px;opacity:.85}
