@@ -104,6 +104,23 @@ blockquote{flex:0 0 84%;scroll-snap-align:start;padding:20px;font-size:1rem}
 }
 @media (max-height:520px){.accueil{height:auto;min-height:420px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* passages entre les blocs : une ligne de terrain, posée dans la marge du bloc du dessus (la page ne s'allonge pas) */
+.avis,.travaux,.contact,.aa,footer{position:relative;z-index:2}
+.avis::before,.travaux::before,.contact::before,.aa::before,footer::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:var(--h);background:inherit;pointer-events:none;-webkit-mask:var(--l) 0 0/100% 100% no-repeat;mask:var(--l) 0 0/100% 100% no-repeat}
+:root{--h:clamp(30px,5vw,72px)}
+.avis::before{--l:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2010%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%2010V6C18%200%2034%200%2052%204S84%209%20100%202V10Z%27/%3E%3C/svg%3E")}
+.travaux::before,.aa::before{--l:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2010%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%2010V2C16%208%2030%209%2048%205S82%200%20100%206V10Z%27/%3E%3C/svg%3E")}
+.contact::before{--l:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2010%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%2010V7C22%209%2040%201%2062%201S88%205%20100%206V10Z%27/%3E%3C/svg%3E")}
+footer::before{--l:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2010%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%2010V6C18%200%2034%200%2052%204S84%209%20100%202V10Z%27/%3E%3C/svg%3E")}
+.travaux,footer{background:var(--nuit)}
+.titre{padding-bottom:calc(var(--h) + 16px)}
+.avis,.travaux,.contact,.aa{padding-bottom:calc(var(--h) + 12px)!important}
+/* rien ne doit dépasser en largeur, même avec le zoom de page de Safari */
+html{overflow-x:clip}
+.logo{min-width:0;overflow:hidden;font-size:min(1.25rem,5.4vw)}
+.tel{font-size:min(1.0625rem,4.5vw)}
+header{gap:min(32px,3vw)}
 </style>
 </head>
 <body>
