@@ -19,7 +19,8 @@ BESOINS=[('elagage','Un arbre à tailler ou à abattre','Élagage, abattage, des
 ('facade','Un jardin à créer ou à refaire','Plan, massifs, gazon, allées, plantation de haies','Massif d’agapanthes devant une maison en pierre'),
 ('paves','Une terrasse ou un arrosage à installer','Terrasses, pavage, arrosage automatique, récupération d’eau de pluie','Pose de pavés au sol')]
 besoins=''.join(f'<li><a href="#contact" data-t="{t}">{img(n,al,"(max-width:800px) 104px, 45vw")}<span><strong>{t}</strong><span>{d}</span></span></a></li>' for n,t,d,al in BESOINS)
-avis=''.join(f'<div><h3>{t}</h3>{A[k]}</div>' for k,t in ((0,'Élagage de deux chênes'),(2,'Tonte à l’année'),(1,'Devis, délais, équipe')))
+Q=lambda c,t,n:f'<blockquote class="{c}"><p>«&nbsp;{t}&nbsp;»</p><cite>{n}</cite></blockquote>'
+avis=Q('fort','L’élagage de deux chênes s’est parfaitement déroulé. Le terrain a été nettoyé et rendu comme s’il n’y avait pas eu de travaux.','Alain C.')+'<div class="deux">'+Q('','J’ai choisi Nordin paysage et j’en suis ravi&nbsp;: devis compétitif, délais respectés […]','Yves C.')+Q('','Contrat d’entretien de tonte de mon jardin depuis 1&nbsp;an. Très satisfaite. Travail bien fait. […]','Françoise C.')+'</div>'
 head='''<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -47,9 +48,9 @@ body=f'''<body>
 <div class="act"><a class="btn" href="#contact">Demander un devis</a><a href="tel:+33299582267">02 99 58 22 67</a></div></div></section>
 <section class="besoins" id="travaux"><h2>De quoi <span style="white-space:nowrap">avez-vous</span> besoin&nbsp;?</h2><ul>{besoins}</ul></section>
 <section class="depot" id="equipe"><img src="img/hangar-m.webp" srcset="img/hangar-m.webp 900w, img/hangar.webp 1896w" sizes="(max-width:800px) 160vw, 100vw" width="900" height="338" alt="Le hangar Nordin Paysage à Pleurtuit, avec les camions de l’entreprise" loading="lazy" decoding="async">
-<h2>Qui vient chez vous</h2><p class="qui">Nordin Lakehal et son équipe de 3 à 5 personnes. L’entreprise est à Pleurtuit depuis 2008.</p>
-<div class="avis">{avis}</div>
-<p class="google"><a href="https://www.google.com/maps/search/?api=1&amp;query=Nordin+Paysage+Pleurtuit" target="_blank" rel="noopener">Lire les 21 avis sur Google</a></p></section>
+<div class="duo"><div><h2>Qui vient chez vous</h2><p class="qui">Nordin Lakehal et son équipe de 3 à 5 personnes. L’entreprise est à Pleurtuit depuis 2008.</p>
+<p class="google"><svg viewBox="0 0 104 20" aria-hidden="true">{etoiles}</svg><a href="https://www.google.com/maps/search/?api=1&amp;query=Nordin+Paysage+Pleurtuit" target="_blank" rel="noopener">4,9 sur 5, 21 avis Google</a></p>
+</div><div class="avis">{avis}</div></div></section>
 <section class="contact" id="contact">
 <div class="coord"><h2>Demander un devis</h2><p>Par téléphone au {TEL}, ou en laissant votre numéro ici.</p></div>
 <form id="devis" novalidate><label for="nom">Nom</label><input id="nom" autocomplete="name" maxlength="80"><p class="err" id="e-nom"></p>
