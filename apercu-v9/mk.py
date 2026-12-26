@@ -51,15 +51,14 @@ body=f'''<body>
 <div class="avis">{avis}</div>
 <p class="google"><a href="https://www.google.com/maps/search/?api=1&amp;query=Nordin+Paysage+Pleurtuit" target="_blank" rel="noopener">Lire les 21 avis sur Google</a></p></section>
 <section class="contact" id="contact">
-<div class="coord"><h2>Demander un devis</h2><p>Appelez, ou laissez votre numéro et décrivez votre projet.</p><a class="gt" href="tel:+33299582267">02 99 58 22 67</a>
-<p><a href="mailto:nordin-paysage@orange.fr">nordin-paysage@orange.fr</a></p><p>2 bis rue des Métiers<br>35730 Pleurtuit</p></div>
+<div class="coord"><h2>Demander un devis</h2><p>Par téléphone au {TEL}, ou en laissant votre numéro ici.</p></div>
 <form id="devis" novalidate><label for="nom">Nom</label><input id="nom" autocomplete="name" maxlength="80"><p class="err" id="e-nom"></p>
 <label for="tl">Téléphone</label><input id="tl" type="tel" autocomplete="tel" maxlength="30"><p class="err" id="e-tl"></p>
 <label for="msg">Votre projet en quelques mots</label><textarea id="msg" maxlength="2000"></textarea>
-<div class="fin"><button class="btn" type="submit">Envoyer ma demande</button><a class="appel" href="tel:+33299582267">Appeler</a></div><p class="ok" id="ok" role="status"></p></form>
+<div class="fin"><button class="btn" type="submit">Envoyer ma demande</button></div><p class="ok" id="ok" role="status"></p></form>
 </section>
 </main>
-<footer><p><strong>Nordin Paysage</strong>, paysagiste à Pleurtuit depuis 2008. 2 bis rue des Métiers, 35730 Pleurtuit. {TEL}</p>
+<footer><p><strong>Nordin Paysage</strong>, paysagiste à Pleurtuit depuis 2008. 2 bis rue des Métiers, 35730 Pleurtuit. {TEL}, <a href="mailto:nordin-paysage@orange.fr">nordin-paysage@orange.fr</a></p>
 <details><summary>Mentions légales et données personnelles</summary><p>Éditeur&nbsp;: Nordin Lakehal, entrepreneur individuel, 2 bis rue des Métiers, 35730 Pleurtuit, SIRET 502&nbsp;177&nbsp;314&nbsp;00031. Hébergeur&nbsp;: GitHub, Inc., San Francisco, États-Unis. Les informations du formulaire serviront uniquement à répondre à votre demande de devis. Ce site ne dépose aucun cookie.</p></details>
 <p>Logo et photo du dépôt repris de la fiche Google de Nordin Paysage. Les autres photos sont provisoires, à remplacer par vos chantiers. Maquette réalisée par Erwan Prevost.</p></footer>
 '''
