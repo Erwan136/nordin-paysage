@@ -111,3 +111,13 @@ blockquote cite{margin-top:auto}
 .tete .lien{order:2}
 .tete{justify-content:flex-start;column-gap:24px}
 .eq{margin-top:8px;opacity:.85}
+/* le vrai logo et le vrai dépôt de Nordin */
+header{height:64px}
+.logo img{height:46px;width:auto}
+[id]{scroll-margin-top:64px}
+.accueil{height:calc(100vh - 64px);height:calc(100svh - 64px)}
+.depot{margin:24px 0 0}
+.depot img{width:100%;aspect-ratio:8/3;object-fit:cover;border-radius:8px}
+.depot figcaption{margin-top:8px;opacity:.85}
+@media (max-width:800px){.depot{margin-top:16px}.depot img{aspect-ratio:16/10;object-position:96% 50%}}
+@media (max-height:520px){.accueil{height:auto}}

@@ -46,7 +46,7 @@ head='''<!DOCTYPE html>
 <script>document.documentElement.className='js'</script>
 '''
 body=f'''<body>
-<header id="haut"><a class="logo" href="#haut">Nordin Paysage</a>
+<header id="haut"><a class="logo" href="#haut"><img src="img/logo.png" width="373" height="147" alt="Nordin Paysage"></a>
 <nav aria-label="Navigation principale"><a href="#avis">Avis</a><a href="#travaux">Travaux</a><a href="#contact">Devis</a></nav>
 <a class="tel" href="tel:+33299582267">02 99 58 22 67</a></header>
 <main>
@@ -56,7 +56,7 @@ body=f'''<body>
 <div class="act"><a class="btn" href="tel:+33299582267">Appeler</a><a class="btn blanc" href="#contact">Devis</a></div></div></section>
 <section class="avis" id="avis"><div class="tete"><h2><b>4,9</b> sur 5 d’après 21 avis Google</h2><p class="rep">Nordin répond à chacun d’eux.</p><a class="lien" href="https://www.google.com/maps/search/?api=1&amp;query=Nordin+Paysage+Pleurtuit" target="_blank" rel="noopener">Tous les avis</a></div>
 <div class="rail" tabindex="0" role="region" aria-label="Avis de clients, à faire glisser">{avis}</div></section>
-{aa}<section class="travaux" id="travaux"><h2>Les travaux de Nordin Paysage</h2><p class="eq">Une équipe de 3 à 5 personnes, basée 2 bis rue des Métiers à Pleurtuit.</p><div class="grille">{tuiles}</div></section>
+{aa}<section class="travaux" id="travaux"><h2>Les travaux de Nordin Paysage</h2><figure class="depot"><img src="img/hangar-m.webp" srcset="img/hangar-m.webp 900w, img/hangar.webp 1896w" sizes="(max-width:800px) 160vw, 100vw" width="900" height="338" alt="Le hangar Nordin Paysage à Pleurtuit, avec les camions de l’entreprise" loading="lazy" decoding="async"><figcaption>Une équipe de 3 à 5 personnes et ses camions, 2 bis rue des Métiers à Pleurtuit.</figcaption></figure><div class="grille">{tuiles}</div></section>
 <section class="contact" id="contact">
 <div class="coord"><h2>Demandez votre devis</h2><p>Pleurtuit et communes voisines. Entretien à l’année possible.</p><a class="gt" href="tel:+33299582267">02 99 58 22 67</a>
 <p><a href="mailto:nordin-paysage@orange.fr">nordin-paysage@orange.fr</a></p><p>2 bis rue des Métiers<br>35730 Pleurtuit</p></div>
@@ -70,7 +70,7 @@ body=f'''<body>
 </main>
 <footer><p><strong>Nordin Paysage</strong>, paysagiste à Pleurtuit depuis 2008. 2 bis rue des Métiers, 35730 Pleurtuit. {TEL}</p>
 <details><summary>Mentions légales et données personnelles</summary><p>Éditeur&nbsp;: Nordin Lakehal, entrepreneur individuel, 2 bis rue des Métiers, 35730 Pleurtuit, SIRET 502&nbsp;177&nbsp;314&nbsp;00031. Hébergeur&nbsp;: GitHub, Inc., San Francisco, États-Unis. Les informations du formulaire serviront uniquement à répondre à votre demande de devis. Ce site ne dépose aucun cookie.</p></details>
-<p>Photos d’illustration provisoires, à remplacer par vos chantiers. Maquette réalisée par Erwan Prevost.</p></footer>
+<p>Logo et photo du dépôt repris de la fiche Google de Nordin Paysage. Les autres photos sont provisoires, à remplacer par vos chantiers. Maquette réalisée par Erwan Prevost.</p></footer>
 <div class="barre" aria-hidden="true"><a class="btn" href="tel:+33299582267" tabindex="-1">Appeler</a><a class="btn blanc" href="#contact" tabindex="-1">Devis</a></div>
 '''
 open('index.html','w').write(head+'<style>\n'+open('style.css').read()+'</style>\n</head>\n'+body+'<script>\n'+open('page.js').read()+'</script>\n</body>\n</html>\n')
