@@ -13,14 +13,13 @@ TUILES=[('creation-m','Création de jardin','Plan, massifs, allées, gazon','Cr�
 ('terrasse-m','Terrasses et pavage','Terrasses et allées','Terrasse ou pavage','Terrasse en bois avec une table et des bancs'),
 ('entretien-m','Entretien du jardin','Tonte, débroussaillage','Entretien du jardin','Tondeuse sur une pelouse fraîchement coupée'),
 ('haies-m','Haies','Taille et plantation','Haies','Haute haie taillée au cordeau'),
-('elagage-m','Élagage et abattage','Et dessouchage','Élagage ou abattage','Élagueur casqué et encordé dans un arbre'),
-('arrosage-m','Arrosage','Automatique, eau de pluie','Arrosage','Arroseur en marche au-dessus d’une haie basse')]
+('arrosage-m','Arrosage','Automatique, eau de pluie','Arrosage','Arroseur en marche au-dessus d’une haie basse'),
+('elagage-m','Élagage et abattage','Et dessouchage','Élagage ou abattage','Élagueur casqué et encordé dans un arbre')]
 tuiles=''.join(f'<a class="tu" href="#contact" data-t="{c}">{img(n,al,"(max-width:800px) 48vw, 33vw")}<strong>{t}</strong><span>{d}</span></a>' for n,t,d,c,al in TUILES)
 AVIS=[('L’élagage de deux chênes s’est parfaitement déroulé. Le terrain a été nettoyé et rendu comme s’il n’y avait pas eu de travaux.','Alain C.'),
 ('J’ai choisi Nordin paysage et j’en suis ravi&nbsp;: devis compétitif, délais respectés, collaborateurs très sympas et à l’écoute et surtout travail efficace et particulièrement soigné.','Yves C.'),
 ('Contrat d’entretien de tonte de mon jardin depuis 1 an. Très satisfaite. Travail bien fait. Très bon professionnel et le personnel au top.','Françoise C.')]
-SUJETS=['Deux chênes élagués','Une haie abattue','La tonte, depuis un an']
-avis=''.join(f'<blockquote><h3>{SUJETS[i]}</h3><p>«&nbsp;{t}&nbsp;»</p><cite>{n}, extrait de son avis Google</cite></blockquote>' for i,(t,n) in enumerate(AVIS))
+avis=''.join(f'<blockquote><p>«&nbsp;{t}&nbsp;»</p><cite>{n}, extrait de son avis Google</cite></blockquote>' for t,n in AVIS)
 # Avant/après : le bloc n'apparaît que si les deux vraies photos existent (même lieu, même cadrage)
 aa=''
 if os.path.exists('img/avant.webp') and os.path.exists('img/apres.webp'):
@@ -51,14 +50,13 @@ body=f'''<body>
 <a class="tel" href="tel:+33299582267">02 99 58 22 67</a></header>
 <main>
 <section class="accueil"><picture><source media="(max-width:800px)" srcset="img/hero-tel.webp">{img("hero","Allée en pas japonais dans une pelouse bordée d’hortensias bleus",lazy=False)}</picture>
-<div class="titre"><h1>Paysagiste à Pleurtuit</h1><p>Nordin Lakehal et son équipe, pour vos jardins et vos grands arbres depuis 2008.</p>
-<a class="note" href="#avis">4,9 sur 5, 21 avis Google</a>
+<div class="titre"><h1>Paysagiste à Pleurtuit</h1><p>Jardins, haies et grands arbres. Nordin Lakehal et son équipe, depuis 2008.</p>
 <div class="act"><a class="btn" href="tel:+33299582267">Appeler</a><a class="btn blanc" href="#contact">Devis</a></div></div></section>
-<section class="avis" id="avis"><div class="tete"><h2><b>4,9</b> sur 5 d’après 21 avis Google</h2><p class="rep">Nordin répond à chacun d’eux.</p><a class="lien" href="https://www.google.com/maps/search/?api=1&amp;query=Nordin+Paysage+Pleurtuit" target="_blank" rel="noopener">Tous les avis</a></div>
+<section class="avis" id="avis"><div class="tete"><h2><b>4,9</b> sur 5 d’après 21 avis Google</h2><p class="rep">Nordin répond à chacun.</p><a class="lien" href="https://www.google.com/maps/search/?api=1&amp;query=Nordin+Paysage+Pleurtuit" target="_blank" rel="noopener">Tous les avis</a></div>
 <div class="rail" tabindex="0" role="region" aria-label="Avis de clients, à faire glisser">{avis}</div></section>
-{aa}<section class="travaux" id="travaux"><h2>Les travaux de Nordin Paysage</h2><figure class="depot"><img src="img/hangar-m.webp" srcset="img/hangar-m.webp 900w, img/hangar.webp 1896w" sizes="(max-width:800px) 160vw, 100vw" width="900" height="338" alt="Le hangar Nordin Paysage à Pleurtuit, avec les camions de l’entreprise" loading="lazy" decoding="async"><figcaption>Une équipe de 3 à 5 personnes et ses camions, 2 bis rue des Métiers à Pleurtuit.</figcaption></figure><div class="grille">{tuiles}</div></section>
+{aa}<section class="travaux" id="travaux"><h2>Ce qu’on fait</h2><figure class="depot"><img src="img/hangar-m.webp" srcset="img/hangar-m.webp 900w, img/hangar.webp 1896w" sizes="(max-width:800px) 160vw, 100vw" width="900" height="338" alt="Le hangar Nordin Paysage à Pleurtuit, avec les camions de l’entreprise" loading="lazy" decoding="async"><figcaption>Une équipe de 3 à 5 personnes et ses camions, 2 bis rue des Métiers à Pleurtuit.</figcaption></figure><div class="grille">{tuiles}</div></section>
 <section class="contact" id="contact">
-<div class="coord"><h2>Demandez votre devis</h2><p>Pleurtuit et communes voisines. Entretien à l’année possible.</p><a class="gt" href="tel:+33299582267">02 99 58 22 67</a>
+<div class="coord"><h2>Demander un devis</h2><p>Pleurtuit et communes voisines. Entretien à l’année possible.</p><a class="gt" href="tel:+33299582267">02 99 58 22 67</a>
 <p><a href="mailto:nordin-paysage@orange.fr">nordin-paysage@orange.fr</a></p><p>2 bis rue des Métiers<br>35730 Pleurtuit</p></div>
 <form id="devis" novalidate><fieldset><legend>Vos travaux</legend><div class="puces">{puces}</div></fieldset>
 <label for="nom">Nom</label><input id="nom" autocomplete="name" maxlength="80"><p class="err" id="e-nom"></p>
