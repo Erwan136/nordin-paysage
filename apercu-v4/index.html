@@ -18,7 +18,10 @@
 <link rel="preload" as="font" type="font/woff2" href="bricolage.woff2" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LandscapingBusiness","name":"Nordin Paysage","foundingDate":"2008-02-01","telephone":"+33299582267","email":"nordin-paysage@orange.fr","address":{"@type":"PostalAddress","streetAddress":"2 bis rue des Métiers","postalCode":"35730","addressLocality":"Pleurtuit","addressCountry":"FR"}}</script>
 <script>document.documentElement.className='js';
-addEventListener('error',function(e){var i=e.target;if(!i||i.tagName!=='IMG')return;var k=+(i.dataset.k||0)+1,n=i.getAttribute('src').replace(/^img\/(v-)?|(-m|-tel)?\.(webp|jpg).*$/g,'');if(k>3)return;i.dataset.k=k;i.classList.add('panne');
+// une coupure plus longue : on redemande toutes les 10 s, et tout de suite quand le réseau revient
+function redemander(i){if(!i.classList.contains('panne'))return;i.src='img/'+i.dataset.n+'-m.webp?r='+Date.now()}
+addEventListener('online',function(){[].forEach.call(document.querySelectorAll('img.panne'),redemander)});
+addEventListener('error',function(e){var i=e.target;if(!i||i.tagName!=='IMG')return;var k=+(i.dataset.k||0)+1,n=i.getAttribute('src').replace(/^img\/(v-)?|(-m|-tel)?\.(webp|jpg).*$/g,'');i.dataset.k=k;i.dataset.n=n;i.classList.add('panne');if(k>3){if(k<24)setTimeout(function(){redemander(i)},10000);return}
 i.onload=function(){i.classList.remove('panne')};
 setTimeout(function(){var s=i.parentNode.querySelector('source');if(s)s.remove();i.removeAttribute('srcset');i.src='img/'+n+(k<3?'-m.webp':'.jpg')+'?r='+k+Date.now()},k*700)},true)</script>
 <style>
@@ -53,7 +56,7 @@ nav{display:flex;gap:var(--e24)}nav a{text-decoration:none;padding:var(--e8) 0}n
 .hero{min-height:100svh;display:flex;align-items:flex-end}
 .hero::after{background:linear-gradient(180deg,#14251a8c 0,#14251a00 17%),radial-gradient(90% 95% at 0 100%,#0e1c13d9 0,#0e1c1399 38%,#0e1c1300 74%),linear-gradient(0deg,#14251a 0,#14251a00 24%)}
 @keyframes pose{from{transform:scale(1.07)}}.hero picture img{animation:pose 5s cubic-bezier(.2,.6,.2,1) both}
-.hero .wrap{width:100%;padding-bottom:clamp(var(--e32),6vw,var(--e64))}
+.hero .wrap{width:100%;padding-top:var(--e96);padding-bottom:clamp(var(--e32),6vw,var(--e64))}
 h1{font-size:clamp(3.2rem,min(10.6vw,20svh),10rem);line-height:.92;letter-spacing:-.035em;max-width:11ch}
 .acc{margin-top:var(--e24);font-size:clamp(1.15rem,1.6vw,1.4rem);line-height:1.4;max-width:30ch;text-wrap:balance}
 .rang{display:flex;flex-wrap:wrap;align-items:center;gap:var(--e16) var(--e24);margin-top:var(--e32)}
@@ -115,9 +118,9 @@ input::placeholder{color:#6B776E}input[type=file]{padding:var(--e8)}::file-selec
 .fq{padding:clamp(64px,8vw,96px) clamp(32px,6vw,96px) clamp(64px,8vw,96px) max(clamp(16px,4vw,48px),calc((100vw - 1224px)/2))}.fq h2{margin-bottom:var(--e32)}
 .fph{position:relative;overflow:hidden}.fph img{position:absolute;inset:0}
 /* devis : une question à la fois */
-.fh{display:flex;justify-content:space-between;align-items:baseline;gap:var(--e16)}#pas{color:var(--gris);font-size:.98rem;white-space:nowrap}
+.fh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 var(--e16)}#pas{color:var(--gris);font-size:.98rem;white-space:nowrap}
 .jauge{height:4px;border-radius:4px;background:var(--trait);overflow:hidden}.jauge i{display:block;height:100%;background:var(--vert);transform-origin:0 50%;transform:scaleX(.333);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.et{display:grid;gap:var(--e16)}.js .et{display:none}.js .et.on{display:grid;animation:etape .35s cubic-bezier(.2,.7,.2,1)}@keyframes etape{from{opacity:0;transform:translateX(16px)}}
+.et{display:grid;gap:var(--e16)}form,.et{grid-template-columns:minmax(0,1fr)}.ct>*{min-width:0}form :is(p,label,button,h3,span),dd{overflow-wrap:anywhere}.js .et{display:none}.js .et.on{display:grid;animation:etape .35s cubic-bezier(.2,.7,.2,1)}@keyframes etape{from{opacity:0;transform:translateX(16px)}}
 .qs{font-size:1.4rem;font-weight:500;line-height:1.2;letter-spacing:-.015em;outline:0}
 .tus{display:none}.js .tus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--e12)}.js .sj,html:not(.js) :is(.tx,.fh p,.jauge,.ch,[data-va]){display:none}
 .tu{display:flex;flex-direction:column;justify-content:flex-start;padding:0;border:0;background:none;color:inherit;font:500 1rem/1.25 var(--f);text-align:left;cursor:pointer;border-radius:12px}.tu img{aspect-ratio:1;height:auto;border-radius:12px;transition:filter .2s}.tu span{display:block;margin-top:var(--e8)}.tu:hover img{filter:brightness(1.12)}.tu:active{transform:scale(.98)}
@@ -144,10 +147,18 @@ input::placeholder{color:#6B776E}input[type=file]{padding:var(--e8)}::file-selec
  .js .seg{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--e4);margin-top:var(--e8)}.seg i{height:3px;border-radius:3px;background:#ffffff59;transition:background .3s}.seg .la{background:var(--jaune)}
  .colle::after{background:linear-gradient(0deg,#0e1c13f5 0,#0e1c13d9 26%,#0e1c1300 62%)}
  .chant,.faq{grid-template-columns:minmax(0,1fr)}.cph{position:static;height:96vw}.cht,.fq{padding:var(--e64) var(--e16)}.eta li{grid-template-columns:var(--e32) 1fr;padding:var(--e24) 0}
- .fph{height:80vw;order:-1}.pt blockquote+blockquote{margin-top:0}.tus{gap:var(--e8)}.tu{font-size:.92rem}.fh h3{font-size:1.25rem;white-space:nowrap}#pas{font-size:.92rem}
+ .fph{height:80vw;order:-1}.pt blockquote+blockquote{margin-top:0}.tus{gap:var(--e8)}.tu{font-size:.92rem}.fh h3{font-size:1.25rem}#pas{font-size:.92rem}
  h2{font-size:2.15rem}.blk{padding:var(--e64) 0}
  .fin{background:var(--nuit)}.fin>img,.fin::after{display:none}.fin.blk{padding-bottom:var(--e64)}footer{border-top:1px solid #ffffff2e;padding-top:var(--e32)}
 }
+@media (max-width:350px){.js .tus{grid-template-columns:repeat(2,minmax(0,1fr))}form{padding:var(--e16)}}
+/* téléphone tourné */
+@media (max-height:480px) and (orientation:landscape){
+ h1{font-size:clamp(2.4rem,15svh,3.4rem)}.acc{margin-top:var(--e12)}.rang{margin-top:var(--e8)}.hero .wrap{padding-top:var(--e64)}
+ .liste{padding-top:var(--e64);padding-bottom:var(--e16)}.t{padding:0}.t strong{font-size:min(8svh,2rem)}.d{font-size:1rem}
+}
+@media (max-height:480px) and (max-width:800px) and (orientation:landscape){.liste{padding-bottom:calc(var(--e64) + var(--e24))}.t strong{font-size:2rem}.hero .wrap{padding-bottom:calc(var(--e64) + var(--e16))}
+ .colle::after{background:linear-gradient(0deg,#0e1c13f5 0,#0e1c13b3 60%,#0e1c1333 100%)}}
 @media (max-width:420px){.f2{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 .hero>picture{background:url(data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABQBQCdASogABUAPsVQo0unpKOhsAwA8BiJQBOgAvS//+2doZo/Ioakjk8mbzHv3mp/VlAA/e81rIX3/soTMuPQcCqZ2I9blmpihlocXk6pb3wx4cQbGEzqfjYVnlPMsmlTI4I77JcwODQQeVxE58V+bgJ0i5Sg3rg3pOBGKlrSqwDkiLHD2WGra+9p5YBwYeAAAA==) 50%/cover}@media (max-width:800px){.hero>picture{background-image:url(data:image/webp;base64,UklGRiQBAABXRUJQVlA4IBgBAACwCACdASogADQAPtFUo0uoJKMhsBgMAQAaCUAV4jcgQdJHdyF8z6B98P97ujDf6eogmWh2KKouq/LoGWAsH+6vLAxK/IUj5jB7Ixk2HAAA/fpCFSoEariXKDDWgWtsUI/NwbHlVLoQyiO7nW5ToI6o58/p4OfBGLwSaPuI2xD7SWqMyJOey1p+kD6/HiM6N6iBmj5Mzw0qIoslEHlVxWtUH0r3+1mujdGGZ8URVkxu4Tq/p1kWi+x5A7uM45hlzGiy7xx3UgPc2Ud1pHsGbiwEV/uECEW60DO6SQpDpjf/AA7ieKikTxwFgIzp4MW/cZYspz5J/8hTwrG4fgLD466A1vfmbbyP4qBdCAttodHOeMt+CmgzAAAA)}}img.panne{visibility:hidden}
@@ -187,10 +198,10 @@ input::placeholder{color:#6B776E}input[type=file]{padding:var(--e8)}::file-selec
  <form id="devis" novalidate>
  <div class="fh"><h3>Demande de devis</h3><p id="pas" aria-live="polite">Étape 1 sur 3</p></div><div class="jauge" aria-hidden="true"><i></i></div>
  <div class="et on" data-e="1"><p class="qs" id="q1" tabindex="-1">Quels travaux voulez-vous faire ?</p><div class="tus" role="group" aria-labelledby="q1"><button type="button" class="tu" data-t="Création de jardin"><img src="img/v-creation.webp?v=3" width="300" height="300" alt="" loading="lazy" decoding="async"><span>Création de jardin</span></button><button type="button" class="tu" data-t="Terrasse ou pavage"><img src="img/v-terrasse.webp?v=3" width="300" height="300" alt="" loading="lazy" decoding="async"><span>Terrasse ou pavage</span></button><button type="button" class="tu" data-t="Entretien du jardin"><img src="img/v-entretien.webp?v=3" width="300" height="300" alt="" loading="lazy" decoding="async"><span>Entretien du jardin</span></button><button type="button" class="tu" data-t="Haies"><img src="img/v-haies.webp?v=3" width="300" height="300" alt="" loading="lazy" decoding="async"><span>Haies</span></button><button type="button" class="tu" data-t="Élagage ou abattage"><img src="img/v-elagage.webp?v=3" width="300" height="300" alt="" loading="lazy" decoding="async"><span>Élagage ou abattage</span></button><button type="button" class="tu" data-t="Arrosage"><img src="img/v-arrosage.webp?v=3" width="300" height="300" alt="" loading="lazy" decoding="async"><span>Arrosage</span></button></div><button type="button" class="tx" data-t="Autre">Autre chose, ou je ne sais pas encore</button><div class="sj"><label for="type">Projet</label><select id="type"><option>Création de jardin</option><option>Terrasse ou pavage</option><option>Entretien du jardin</option><option>Haies</option><option>Élagage ou abattage</option><option>Arrosage</option><option>Autre</option></select></div></div>
- <div class="et" data-e="2"><p class="qs" id="q2" tabindex="-1">Où, et de quelle taille ?</p><p class="ch"><span id="choix"></span> <button type="button" class="tx" data-va="1">Changer</button></p><div><label for="com">Commune du chantier</label><input id="com" autocomplete="address-level2"></div><div><label for="pre" id="l-pre">Surface approximative</label><input id="pre" placeholder="Facultatif"></div><button type="button" class="btn" data-va="3">Continuer</button></div>
+ <div class="et" data-e="2"><p class="qs" id="q2" tabindex="-1">Où, et de quelle taille ?</p><p class="ch"><span id="choix"></span> <button type="button" class="tx" data-va="1">Changer</button></p><div><label for="com">Commune du chantier</label><input id="com" maxlength="80" autocomplete="address-level2"></div><div><label for="pre" id="l-pre">Surface approximative</label><input id="pre" maxlength="120" placeholder="Facultatif"></div><button type="button" class="btn" data-va="3">Continuer</button></div>
  <div class="et" data-e="3"><p class="qs" id="q3" tabindex="-1">Comment vous rappeler ?</p>
-  <div class="f2"><div><label for="nom">Nom</label><input id="nom" autocomplete="name" required aria-describedby="e-nom"><p class="err" id="e-nom"></p></div><div><label for="tl">Téléphone</label><input id="tl" type="tel" autocomplete="tel" required aria-describedby="e-tl"><p class="err" id="e-tl"></p></div></div>
-  <details class="plus"><summary>Ajouter un message ou des photos</summary><div><label for="msg">Votre message</label><textarea id="msg"></textarea></div><div><label for="pho">Photos du terrain</label><input id="pho" type="file" accept="image/*" multiple></div></details>
+  <div class="f2"><div><label for="nom">Nom</label><input id="nom" maxlength="80" autocomplete="name" required aria-describedby="e-nom"><p class="err" id="e-nom"></p></div><div><label for="tl">Téléphone</label><input id="tl" maxlength="30" type="tel" autocomplete="tel" required aria-describedby="e-tl"><p class="err" id="e-tl"></p></div></div>
+  <details class="plus"><summary>Ajouter un message ou des photos</summary><div><label for="msg">Votre message</label><textarea id="msg" maxlength="2000"></textarea></div><div><label for="pho">Photos du terrain</label><input id="pho" type="file" accept="image/*" multiple></div></details>
   <button class="btn" type="submit">Envoyer ma demande</button><button type="button" class="tx" data-va="2">Revenir en arrière</button>
   <p class="ok" id="ok" role="status"></p></div>
 </form></div></section>
@@ -229,12 +240,14 @@ addEventListener('scroll',function(){if(!at){at=true;requestAnimationFrame(lire)
 // devis : une question à la fois, la précision demandée change avec les travaux
 var Q={'Création de jardin':'Surface approximative','Terrasse ou pavage':'Surface approximative','Entretien du jardin':'Surface, et une fois ou régulièrement','Haies':'Longueur et hauteur de la haie','Élagage ou abattage':'Nombre d’arbres et hauteur','Arrosage':'Surface à arroser','Autre':'Ce qu’il vous faut'};
 var f=$('#devis'),ty=$('#type'),pas=all('.et');
-function etape(n,vise){pas.forEach(function(e){e.classList.toggle('on',+e.dataset.e===n)});$('#pas').textContent='Étape '+n+' sur 3';$('.jauge i').style.transform='scaleX('+n/3+')';if(vise)$('#q'+n).focus({preventScroll:true});
+function etape(n,vise){pas.forEach(function(e){e.classList.toggle('on',+e.dataset.e===n)});$('#pas').textContent='Étape '+n+' sur 3';$('.jauge i').style.transform='scaleX('+n/3+')';try{history.replaceState({pas:n,t:ty.value},'')}catch(e){}if(vise)$('#q'+n).focus({preventScroll:true});
  if(vise){var t=f.getBoundingClientRect().top;if(t<0||t>innerHeight*.6)f.scrollIntoView({block:'start'})}}
 function prendre(v){ty.value=v;$('#l-pre').textContent=Q[v];$('#choix').textContent=v==='Autre'?'Autre demande':v;all('.tu').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===v)})}
 all('[data-t]').forEach(function(b){if(b.classList.contains('tu'))b.setAttribute('aria-pressed',false);b.addEventListener('click',function(){prendre(b.dataset.t);etape(2,true)})});
 all('[data-p]').forEach(function(a){a.addEventListener('click',function(e){prendre(a.dataset.p);etape(2);if(innerWidth<801){e.preventDefault();f.scrollIntoView({block:'start'})}})});
 all('[data-va]').forEach(function(b){b.addEventListener('click',function(){etape(+b.dataset.va,true)})});
+// retour sur la page : le navigateur remet les réponses, on remet l'étape
+var nav=performance.getEntriesByType('navigation')[0],avant=history.state;if(avant&&avant.pas>1&&nav&&nav.type==='back_forward')addEventListener('load',function(){setTimeout(function(){prendre(avant.t);etape(avant.pas)},0)});
 // un numéro complet : 10 chiffres en France, ou un numéro étranger avec son indicatif
 function net(v){return v.replace(/[\s.\-()]/g,'').replace(/^00/,'+').replace(/^\+330?(?=\d{9}$)/,'0')}
 function tel(v){v=net(v);return /^0[1-9]\d{8}$/.test(v)||/^\+(?!33)\d{8,15}$/.test(v)}
