@@ -76,7 +76,7 @@ def page(f,titre,desc,corps,cl='',pour=''):
 ''')
 ACC=('index.html','Nordin Paysage, paysagiste à Pleurtuit (35) depuis 2008','Nordin Paysage, paysagiste à Pleurtuit (35) depuis 2008 : création de jardins, terrasses et pavage, entretien, haies, élagage, arrosage. Tél. 02 99 58 22 67.',f'''<section class="une"><picture><source media="(max-width:800px)" srcset="img/hangar-tel-s.webp 700w, img/hangar-tel.webp 980w" sizes="100vw" width="980" height="1346"><img src="img/hangar.webp" srcset="img/hangar-m.webp 1400w, img/hangar.webp 2048w" sizes="100vw" width="2048" height="1120" alt="Le hangar Nordin Paysage à Pleurtuit, avec les camions de l’entreprise" fetchpriority="high"></picture>
 <div class="titre"><h1>Paysagiste à&nbsp;Pleurtuit</h1><p>Nordin Lakehal et son équipe, depuis 2008. Création de jardins, entretien et élagage.</p>
-<p class="act"><a class="btn" href="#devis">Demander un devis</a><span>ou appelez le {tel()}</span></p></div></section>
+<p class="pil"><a href="#devis">Demander un devis</a><a href="tel:+33299582267">02 99 58 22 67</a></p></div></section>
 <section class="s-real" id="realisations"><div class="tete"><h2>Réalisations</h2></div>{QUATRE}{PROV}</section>
 <section class="s-avis" id="avis"><div class="tete"><h2>Ce qu’en disent les clients</h2>{NOTE}</div>{TROIS}<p class="suite"><a href="avis.html">Lire les autres avis</a></p></section>''','accueil')
 # qui ils sont, sous les avis (rien d'inventé ; les pointillés sont à remplir avec Nordin)

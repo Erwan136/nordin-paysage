@@ -31,7 +31,6 @@ header nav a[aria-current]{text-decoration:underline;text-decoration-color:var(-
 .titre{position:relative;z-index:1;width:100%;padding:0 var(--marge) 24px}
 .accueil h1{font-size:min(2.9rem,13vw);line-height:.98}
 .titre p{margin-top:10px}
-.titre .act{margin-top:16px}.titre .act span{display:none}
 
 /* réalisations : fond clair, photos encadrées */
 .s-real{background:var(--clair);color:var(--nuit);padding:34px var(--marge) 32px}
@@ -91,7 +90,6 @@ header nav{margin:0;gap:min(32px,3vw)}
 h1,h2{font-size:2.6rem}
 .une{min-height:420px}
 .accueil h1{font-size:3.6rem}
-.titre .act span{display:inline;margin-left:20px}.titre .act span a{font-weight:700;white-space:nowrap;padding:12px 0}
 form{grid-template-columns:1fr 1fr;column-gap:20px}.large{grid-column:1/-1}
 .trois{grid-template-columns:repeat(3,1fr);gap:16px}.trois img{aspect-ratio:1.4}
 }
@@ -109,8 +107,6 @@ h1,h2{font-size:clamp(2.4rem,3.3vw,4.6rem)}
 .titre{padding-bottom:clamp(24px,4vh,48px)}
 .accueil h1{font-size:clamp(3rem,5.4vw,8rem);white-space:nowrap}
 .titre p{font-size:1.2rem;margin-top:10px}
-.titre .act{margin-top:20px;display:flex;align-items:center}
-.titre .act .btn{min-height:54px;padding:0 28px;font-size:1.15rem}
 .s-real,.s-avis{padding-top:64px;padding-bottom:60px}
 .tete{margin-bottom:28px}
 .trois{gap:24px}
@@ -213,4 +209,16 @@ figcaption em{font-style:normal;font-weight:400;font-size:.9rem;opacity:.75}
 .s-devis{padding-top:34px;background:linear-gradient(var(--nuit) 52%,var(--clair) 52%)}.s-devis>div{background:none;margin:0;padding:0}
 
 .s-devis form{padding:28px}
+}
+/* accueil : une petite pilule, devis d'un côté, numéro de l'autre */
+.titre .pil{display:inline-flex;margin-top:16px;border:2px solid var(--jaune);border-radius:99px;overflow:hidden;max-width:100%}
+.pil a{display:flex;align-items:center;min-height:48px;padding:0 12px 0 16px;font-weight:700;font-size:min(1rem,4.5vw);white-space:nowrap;text-decoration:none}
+.pil a:first-child{background:var(--jaune);color:var(--nuit)}.pil a+a{padding:0 16px 0 11px}
+.pil a:hover{filter:brightness(1.08)}.pil a:focus-visible{outline:3px solid #fff;outline-offset:-5px}.pil a:first-child:focus-visible{outline-color:var(--nuit)}
+@media (min-width:600px){.pil a{font-size:1.1rem;padding:0 24px}.pil a+a{padding:0 26px 0 22px}}
+@media (min-width:1000px){
+.accueil .titre{display:grid;grid-template-columns:1fr auto;column-gap:24px;align-items:baseline}
+.titre h1{grid-column:1;grid-row:1}.titre>p{grid-column:1;grid-row:2}
+.titre>.pil{grid-column:2;grid-row:2;justify-self:end;margin:-30px 0;max-width:none;width:max-content;border-width:1.5px;font-size:1.0625rem}
+.pil a,.pil a+a{min-height:42px;font-size:1.0625rem;padding:0 clamp(13px,1.2vw,18px)}
 }
