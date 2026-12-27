@@ -82,7 +82,7 @@ ACC=('index.html','Nordin Paysage, paysagiste à Pleurtuit (35) depuis 2008','No
 # qui ils sont, sous les avis (rien d'inventé ; les pointillés sont à remplir avec Nordin)
 QUI='''<section class="s-qui" id="equipe"><figure><img src="img/camions.webp" srcset="img/camions-s.webp 640w, img/camions.webp 1140w" sizes="(max-width:999px) 100vw, 50vw" width="1140" height="710" alt="Les camions Nordin Paysage dans le hangar de Pleurtuit" loading="lazy" decoding="async"><figcaption class="prov">Photo de l’équipe à mettre ici.</figcaption></figure>
 <div><h2>L’équipe Nordin Paysage</h2><p>Nordin Lakehal est paysagiste à Pleurtuit depuis 2008. Avec son équipe, il intervient de la création du jardin à son entretien, jusqu’à l’élagage et l’abattage.</p>
-<p>Respect des délais et chantier rendu propre&nbsp;: deux points salués par ses clients.</p>
+<p>Un travail soigné, des délais respectés et un terrain laissé propre.</p>
 <div class="acompl"><strong>À compléter avec vous</strong><p>Qui sont les personnes de votre équipe, et depuis quand elles travaillent avec vous.</p><p>Comment vous préparez un chantier avec le client, et ce à quoi vous tenez dans votre travail.</p></div></div></section>'''
 k=ACC[3];assert k.rstrip().endswith('</section>')
 page(*ACC[:3],k+QUI,*ACC[4:])
