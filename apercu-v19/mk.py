@@ -77,13 +77,13 @@ def page(f,titre,desc,corps,cl='',pour=''):
 page('index.html','Nordin Paysage, paysagiste à Pleurtuit (35) depuis 2008','Nordin Paysage, paysagiste à Pleurtuit (35) depuis 2008 : création de jardins, terrasses et pavage, entretien, haies, élagage, arrosage. Tél. 02 99 58 22 67.',f'''<section class="une"><picture><source media="(max-width:800px)" srcset="img/hangar-tel-s.webp 700w, img/hangar-tel.webp 980w" sizes="100vw" width="980" height="1346"><img src="img/hangar.webp" srcset="img/hangar-m.webp 1400w, img/hangar.webp 2048w" sizes="100vw" width="2048" height="1120" alt="Le hangar Nordin Paysage à Pleurtuit, avec les camions de l’entreprise" fetchpriority="high"></picture>
 <div class="titre"><h1>Paysagiste à&nbsp;Pleurtuit</h1><p>Nordin Lakehal et son équipe, depuis 2008. Jardins, haies et grands arbres.</p>
 <p class="act"><a class="btn" href="#devis">Demander un devis</a>{tel()}</p></div></section>
-<section class="s-real" id="realisations"><div class="tete"><h2>Réalisations</h2><a href="realisations.html">Voir les avant/après</a></div>{QUATRE}{PROV}</section>
+<section class="s-real" id="realisations"><div class="tete"><h2>Réalisations</h2></div>{QUATRE}{PROV}</section>
 <section class="s-avis" id="avis"><div class="tete"><h2>Ce qu’en disent les clients</h2>{NOTE}</div>{TROIS}<p class="suite"><a href="avis.html">Lire les autres avis</a></p></section>''','accueil')
 def duo(f,vite):
     p=lambda k:f'<img class="{k}" src="img/aa/{f}-{k}-s.webp" srcset="img/aa/{f}-{k}-s.webp 640w, img/aa/{f}-{k}.webp 1000w" sizes="(max-width:599px) 100vw, 50vw" width="1000" height="750" alt=""'+('' if vite else ' loading="lazy" decoding="async"')+'>'
     return p('apres')+p('avant')
 page('realisations.html','Réalisations | Nordin Paysage, paysagiste à Pleurtuit','Jardins, terrasses, haies et arbres : les avant/après de Nordin Paysage à Pleurtuit.',f'''<section class="choix"><div class="intro"><div><h1>Réalisations</h1><p class="det">Choisissez un type de travaux pour voir les avant/après.</p></div><p class="prov">Exemples retouchés, à remplacer par vos chantiers.</p></div>
-<div class="duos">'''+''.join(f'<a href="{s}.html"><span class="ph">{duo(f,i<2)}<b>Avant</b><b>Après</b></span><span class="nom"><strong>{n}</strong><span><i>Voir les </i>{len(AA[s])} avant/après</span></span></a>' for i,((s,n,*_),f) in enumerate(zip(T,('jardin','terrasse','allee-haies','chenes'))))+'</div></section>','real')
+<div class="duos">'''+''.join(f'<a href="{s}.html"><span class="ph">{duo(f,i<2)}<b>Avant</b><b>Après</b></span><span class="nom"><strong>{n}</strong></span></a>' for i,((s,n,*_),f) in enumerate(zip(T,('jardin','terrasse','allee-haies','chenes'))))+'</div></section>','real')
 for k,(s,n,t,d,p,a,m) in enumerate(T):
     onglets=''.join(f'<a href="{x}.html"{' aria-current="page"' if x==s else ""}>{y}</a>' for x,y in COURT.items())
     page(s+'.html',f'{n} | Nordin Paysage, paysagiste à Pleurtuit',t.replace('&nbsp;',' ')+' à Pleurtuit et dans les communes voisines. '+d,f'''<section class="trav"><nav class="ong" aria-label="Types de travaux">{onglets}</nav>

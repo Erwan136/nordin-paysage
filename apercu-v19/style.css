@@ -169,13 +169,14 @@ figcaption em{font-style:normal;font-weight:400;font-size:.9rem;opacity:.75}
 .ph::before{content:"";position:absolute;z-index:1;inset:0 auto 0 50%;width:4px;margin-left:-2px;background:var(--jaune)}
 .ph b{position:absolute;top:0;left:0;padding:5px 12px;background:var(--nuit);font-weight:600;font-size:.9rem}.ph b+b{left:auto;right:0}
 .nom{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 10px;padding:9px var(--marge) 8px}
-.nom i{font-style:normal}@media (max-width:999px){.nom i{display:none}}
-.nom strong{font-size:min(1.45rem,5.1vw);line-height:1.2;letter-spacing:-.02em}
-.nom span{font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.nom strong{font-size:1.45rem;line-height:1.2;letter-spacing:-.02em}
 @media (hover:hover){.ph .avant{transition:clip-path .35s}.ph::before{transition:left .35s}.duos a:hover .avant{clip-path:inset(0 85% 0 0)}.duos a:hover .ph::before{left:15%}}
 @media (prefers-reduced-motion:reduce){.ph .avant,.ph::before{transition:none}}
 @media (min-width:600px){.duos{grid-template-columns:1fr 1fr;gap:18px 4px}.ph{height:230px}.duos a:nth-child(even) .nom{padding-left:20px}.duos a:nth-child(odd) .nom{padding-right:20px}}
-@media (min-width:1000px){.choix{padding-top:30px;padding-bottom:44px}.duos{gap:22px 4px}.ph{height:clamp(250px,calc((var(--ecran) - 9rem)/2),620px)}.nom{padding-top:12px}.nom strong{font-size:1.8rem}.nom span{font-size:1.1rem}}
+@media (min-width:1000px){.choix{padding-top:30px;padding-bottom:44px}.duos{gap:22px 4px}.ph{height:clamp(250px,calc((var(--ecran) - 9rem)/2),620px)}.nom{padding-top:12px}.nom strong{font-size:1.8rem}}
+
+/* le nom souligné montre qu’on peut appuyer ; toute la photo est le lien */
+.nom strong,.bandes strong{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 
 /* passages entre les blocs, téléphone et tablette : coupe en biais */
 @media (max-width:999px){
