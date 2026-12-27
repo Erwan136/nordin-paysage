@@ -79,14 +79,13 @@ ACC=('index.html','Nordin Paysage, paysagiste à Pleurtuit (35) depuis 2008','No
 <p class="act"><a class="btn" href="#devis">Demander un devis</a><span>ou appelez le {tel()}</span></p></div></section>
 <section class="s-real" id="realisations"><div class="tete"><h2>Réalisations</h2></div>{QUATRE}{PROV}</section>
 <section class="s-avis" id="avis"><div class="tete"><h2>Ce qu’en disent les clients</h2>{NOTE}</div>{TROIS}<p class="suite"><a href="avis.html">Lire les autres avis</a></p></section>''','accueil')
-page(*ACC)
-# essai à part : qui ils sont, sous les avis (rien d'inventé ; les pointillés sont à remplir avec Nordin)
+# qui ils sont, sous les avis (rien d'inventé ; les pointillés sont à remplir avec Nordin)
 QUI='''<section class="s-qui" id="equipe"><figure><img src="img/camions.webp" srcset="img/camions-s.webp 640w, img/camions.webp 1140w" sizes="(max-width:999px) 100vw, 50vw" width="1140" height="710" alt="Les camions Nordin Paysage dans le hangar de Pleurtuit" loading="lazy" decoding="async"><figcaption class="prov">Photo de l’équipe à mettre ici.</figcaption></figure>
 <div><h2>L’équipe Nordin Paysage</h2><p>Nordin Lakehal est paysagiste à Pleurtuit depuis 2008. Avec son équipe, il intervient de la création du jardin à son entretien, jusqu’à l’élagage et l’abattage.</p>
-<p>Dans leurs avis, ses clients parlent de délais respectés et d’un terrain nettoyé après l’intervention.</p>
-<div class="acompl"><strong>À compléter avec Nordin</strong><p>Qui sont les personnes de l’équipe, et depuis quand elles travaillent avec lui.</p><p>Comment il prépare un chantier avec le client, et ce à quoi il tient dans son travail.</p></div></div></section>'''
+<p>Respect des délais et chantier rendu propre&nbsp;: deux points salués par ses clients.</p>
+<div class="acompl"><strong>À compléter avec vous</strong><p>Qui sont les personnes de votre équipe, et depuis quand elles travaillent avec vous.</p><p>Comment vous préparez un chantier avec le client, et ce à quoi vous tenez dans votre travail.</p></div></div></section>'''
 k=ACC[3];assert k.rstrip().endswith('</section>')
-page('essai-equipe.html','Essai, l’équipe | Nordin Paysage',ACC[2],k+QUI,'accueil')
+page(*ACC[:3],k+QUI,*ACC[4:])
 def duo(f,vite):
     p=lambda k:f'<img class="{k}" src="img/aa/{f}-{k}-s.webp" srcset="img/aa/{f}-{k}-s.webp 640w, img/aa/{f}-{k}.webp 1000w" sizes="(max-width:599px) 100vw, 50vw" width="1000" height="750" alt=""'+('' if vite else ' loading="lazy" decoding="async"')+'>'
     return p('apres')+p('avant')
