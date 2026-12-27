@@ -42,8 +42,8 @@ DEVIS=f'<section class="s-devis" id="devis"><div><h2>Demander un devis</h2><p>Pa
 QUATRE='<div class="bandes">'+''.join(f'<a href="{s}.html">{img(p[0][0],p[0][1],"(max-width:999px) 100vw, 40vw")}<strong>{n}</strong></a>' for s,n,t,d,p,a,m in T)+'</div>'
 PROV='<p class="prov">Photos provisoires, à remplacer par vos chantiers.</p>'
 def page(f,titre,desc,corps,cl='',pour=''):
-    ici=lambda h:' aria-current="page"' if h==f or (h=='realisations.html' and f in[t[0]+'.html' for t in T]) else ''
-    nav=''.join(f'<a href="{h}"{ici(h)}>{n}</a>' for h,n in(('realisations.html','Réalisations'),('avis.html','Avis'),('#devis','Devis')))
+    ici=lambda h:' aria-current="page"' if h==f or (h=='./' and f=='index.html') or (h=='realisations.html' and f in[t[0]+'.html' for t in T]) else ''
+    nav=''.join(f'<a href="{h}"{ici(h)}>{n}</a>' for h,n in(('./','Accueil'),('realisations.html','Réalisations'),('avis.html','Avis'),('#devis','Devis')))
     open(f,'w').write(f'''<!DOCTYPE html>
 <html lang="fr">
 <head>
