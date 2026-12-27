@@ -34,13 +34,10 @@ header nav a[aria-current]{text-decoration:underline;text-decoration-color:var(-
 .titre .act{margin-top:16px}.titre .act a:not(.btn){display:none}
 
 /* réalisations : fond clair, photos encadrées */
-.s-real,.toutes{background:var(--clair);color:var(--nuit);padding:34px var(--marge) 32px}
+.s-real{background:var(--clair);color:var(--nuit);padding:34px var(--marge) 32px}
 .tete{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px;margin-bottom:16px}
 .tete>a{min-height:44px;display:flex;align-items:center;font-weight:600}
 .s-real .prov{margin-top:18px}
-.galerie{display:grid;gap:26px}
-.galerie a{text-decoration:none}
-.galerie strong{display:block;margin-top:9px;font-size:1.3rem;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 
 /* avis : fond sombre, le travail en photo et l'avis Google dessous */
 .s-avis{padding:36px var(--marge) 34px}
@@ -62,15 +59,10 @@ cite{font-style:normal;font-weight:600;margin-right:auto}
 .pavis .prov{margin-top:20px}
 @media (max-width:599px){.accueil .trois article:nth-child(3),.accueil .trois article:nth-child(2) img{display:none}}
 
-/* galerie */
-.photos{display:grid;grid-template-columns:1.9fr 1fr;grid-template-rows:100%;gap:3px;height:min(68vw,420px)}
-.photos img{width:100%;height:100%;min-height:0;object-fit:cover}
-.n3 .photos{grid-template-rows:1fr 1fr}.n3 .photos img:first-child{grid-row:1/3}
-.galerie .photos{height:min(56vw,420px)}
 
 /* devis, en bas de chaque page */
 .s-devis{background:var(--clair);color:var(--nuit);padding:34px var(--marge) 36px}
-.toutes+.s-devis{border-top:1px solid #a9b8a6}
+
 .s-devis p a{font-weight:700;white-space:nowrap;padding:12px 0}.s-devis>div>p{margin-top:8px}
 form{display:grid;gap:14px;margin-top:18px}
 label{display:block;font-weight:700;margin-bottom:6px}
@@ -85,7 +77,7 @@ body>footer{padding:20px var(--marge) calc(20px + env(safe-area-inset-bottom));f
 footer a{white-space:nowrap}
 footer summary{cursor:pointer;min-height:44px;padding:10px 0}
 footer details p{max-width:75ch;margin-bottom:10px}
-@media (hover:hover){.autres img,.galerie img{transition:filter .2s}.autres a:hover img,.galerie a:hover img{filter:brightness(1.1)}}
+@media (hover:hover){.autres img{transition:filter .2s}.autres a:hover img{filter:brightness(1.1)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* tablette et téléphone tourné */
@@ -100,7 +92,6 @@ h1,h2{font-size:2.6rem}
 .une{min-height:420px}
 .accueil h1{font-size:3.6rem}
 .titre .act a:not(.btn){display:inline;margin-left:24px;font-weight:700;text-decoration:none;padding:12px 0}
-.galerie{grid-template-columns:1fr 1fr;gap:28px 20px}.galerie .photos{height:30vw}
 form{grid-template-columns:1fr 1fr;column-gap:20px}.large{grid-column:1/-1}
 .trois{grid-template-columns:repeat(3,1fr);gap:16px}.trois img{aspect-ratio:1.4}
 }
@@ -121,9 +112,8 @@ h1,h2{font-size:clamp(2.4rem,3.3vw,4.6rem)}
 .titre .act{grid-column:2;grid-row:1/3;margin:0;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .titre .act .btn{min-height:58px;padding:0 30px;font-size:1.15rem}
 .titre .act a:not(.btn){margin:0;font-size:1.25rem;padding:8px 0}
-.s-real,.toutes,.s-avis{padding-top:64px;padding-bottom:60px}
+.s-real,.s-avis{padding-top:64px;padding-bottom:60px}
 .tete{margin-bottom:28px}
-.galerie{gap:36px 28px}.galerie .photos{height:clamp(240px,42vh,560px)}
 .trois{gap:24px}
 .suite{display:none}
 .trois img{aspect-ratio:1.75}
@@ -169,6 +159,24 @@ figcaption em{font-style:normal;font-weight:400;font-size:.9rem;opacity:.75}
 @media (min-width:600px){.ong{justify-content:flex-start;gap:30px}.aas{grid-template-columns:1fr 1fr;gap:26px 20px}.mot{max-width:44rem}}
 @media (min-width:1000px){.trav{padding-top:14px;padding-bottom:40px}.ong a{font-size:1.1rem}.intro{display:grid;grid-template-columns:1fr 22rem;gap:40px;align-items:end;margin-bottom:26px}.intro .prov{margin:0;text-align:right}.det{font-size:1.15rem}.aas{gap:32px 28px}.aa{aspect-ratio:auto;height:clamp(300px,calc(var(--ecran) - 16rem),760px)}figcaption{font-size:1.25rem}}
 
+/* page Réalisations : une grande photo avant/après par type de travaux */
+.choix{padding:22px var(--marge) 34px}
+.duos{display:grid;gap:14px;margin:0 calc(-1*var(--marge))}
+.duos a{color:#fff;text-decoration:none}
+.ph{display:block;position:relative;height:170px;overflow:hidden}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph .avant{clip-path:inset(0 50% 0 0)}
+.ph::before{content:"";position:absolute;z-index:1;inset:0 auto 0 50%;width:4px;margin-left:-2px;background:var(--jaune)}
+.ph b{position:absolute;top:0;left:0;padding:5px 12px;background:var(--nuit);font-weight:600;font-size:.9rem}.ph b+b{left:auto;right:0}
+.nom{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 16px;padding:9px var(--marge) 8px}
+.nom i{font-style:normal}@media (max-width:999px){.nom i{display:none}}
+.nom strong{font-size:min(1.45rem,5.6vw);line-height:1.2;letter-spacing:-.02em}
+.nom span{font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+@media (hover:hover){.ph .avant{transition:clip-path .35s}.ph::before{transition:left .35s}.duos a:hover .avant{clip-path:inset(0 85% 0 0)}.duos a:hover .ph::before{left:15%}}
+@media (prefers-reduced-motion:reduce){.ph .avant,.ph::before{transition:none}}
+@media (min-width:600px){.duos{grid-template-columns:1fr 1fr;gap:18px 4px}.ph{height:230px}.duos a:nth-child(even) .nom{padding-left:20px}.duos a:nth-child(odd) .nom{padding-right:20px}}
+@media (min-width:1000px){.choix{padding-top:30px;padding-bottom:44px}.duos{gap:22px 4px}.ph{height:clamp(250px,calc((var(--ecran) - 9rem)/2),620px)}.nom{padding-top:12px}.nom strong{font-size:1.8rem}.nom span{font-size:1.1rem}}
+
 /* passages entre les blocs, téléphone et tablette : coupe en biais */
 @media (max-width:999px){
 :root{--b:clamp(36px,7vw,110px)}
@@ -177,8 +185,8 @@ figcaption em{font-style:normal;font-weight:400;font-size:.9rem;opacity:.75}
 .accueil .s-avis{clip-path:polygon(0 0,100% var(--b),100% 100%,0 100%);background:var(--nuit)}
 .accueil .s-real,.s-avis{padding-bottom:calc(var(--b) + 28px)}
 .titre{padding-bottom:calc(var(--b) + 18px)}
-.trav{padding-bottom:calc(var(--b) + 30px)}
-.toutes+.s-devis{margin-top:0;padding-top:34px;clip-path:none}
+.trav,.choix{padding-bottom:calc(var(--b) + 30px)}
+
 }
 /* ordinateur : la couleur change derrière les photos et le formulaire */
 @media (min-width:1000px){
@@ -192,11 +200,11 @@ figcaption em{font-style:normal;font-weight:400;font-size:.9rem;opacity:.75}
 .s-devis{padding-top:0}
 .s-devis>div{background:var(--nuit);color:var(--blanc);margin:0 calc(-1*var(--marge)) -90px;padding:10px var(--marge) 108px}
 .s-devis form{position:relative;background:#fff;padding:18px 16px 20px;border-radius:4px}
-.toutes+.s-devis{padding-top:34px}.toutes+.s-devis>div{background:none;color:inherit;margin:0;padding:0}
+
 .accueil .trois h3{color:var(--nuit)}
 .accueil .s-real .tete{padding-top:44px;padding-bottom:128px;margin-bottom:-100px}
 .accueil .s-avis .tete{--p:8.5vw;padding-top:20px;padding-bottom:calc(74px + var(--p));margin-bottom:calc(-46px - var(--p))}
 .s-devis{padding-top:34px;background:linear-gradient(var(--nuit) 52%,var(--clair) 52%)}.s-devis>div{background:none;margin:0;padding:0}
-.toutes+.s-devis{background:var(--clair)}
+
 .s-devis form{padding:28px}
 }
