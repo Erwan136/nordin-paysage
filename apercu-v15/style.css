@@ -25,6 +25,7 @@ header nav{grid-row:2;grid-column:1/-1;display:flex;justify-content:space-betwee
 header nav a,.tel{min-height:46px;display:flex;align-items:center;text-decoration:none;white-space:nowrap}
 header nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--jaune);text-decoration-thickness:3px;text-underline-offset:7px}
 .tel{font-weight:700;font-size:min(1.0625rem,4.5vw)}
+@media (max-width:599px){header nav a{font-size:min(1em,5.2vw)}}
 .accueil header{top:0}.accueil header nav{display:none}
 
 /* accueil : le hangar, le nom, et trois morceaux du site qui s'ouvrent */

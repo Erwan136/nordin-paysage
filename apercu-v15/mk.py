@@ -64,7 +64,7 @@ page('realisations.html','Réalisations | Nordin Paysage, paysagiste à Pleurtui
 <div class="quatre">'''+''.join(f'<a href="{s}.html">{img(p[0][0],p[0][1],"(max-width:800px) 50vw, 25vw",True)}<strong>{n}</strong></a>' for s,n,t,d,p,a,m in T)+'</div>','real')
 for k,(s,n,t,d,p,a,m) in enumerate(T):
     autres=''.join(f'<a href="{u[0]}.html">{img(u[4][0][0],"","(max-width:800px) 33vw, 14vw")}<strong>{u[1]}</strong></a>' for u in T if u[0]!=s)
-    page(s+'.html',f'{n} | Nordin Paysage, paysagiste à Pleurtuit',t.replace('&nbsp;',' ')+' à Pleurtuit et dans les communes voisines. '+d,f'''<div class="fiche n{len(p)}"><div class="photos">{''.join(img(x,y,"(max-width:800px) 100vw, 58vw",i==0) for i,(x,y) in enumerate(p))}</div>
+    page(s+'.html',f'{n} | Nordin Paysage, paysagiste à Pleurtuit',t.replace('&nbsp;',' ')+' à Pleurtuit et dans les communes voisines. '+d,f'''<div class="fiche n{len(p)}"><div class="photos">{''.join(img(x,y,"(max-width:999px) 66vw, 38vw" if i==0 else "(max-width:999px) 34vw, 20vw",i==0) for i,(x,y) in enumerate(p))}</div>
 <div class="dit"><h1>{t}</h1><p class="det">{d}</p>{Q(a) if a else ''}<p class="act"><a class="btn" href="devis.html?pour={s}">Demander un devis</a></p></div></div>
 <nav class="autres" aria-label="Autres travaux">{autres}</nav>{PROV}''','fi')
 page('avis.html','Avis clients, 4,9 sur 5 | Nordin Paysage à Pleurtuit','Les avis Google des clients de Nordin Paysage, paysagiste à Pleurtuit : 4,9 sur 5 pour 21 avis.',f'''<div class="lesavis">{img('chenes','De vieux chênes au-dessus d’une pelouse','(max-width:800px) 100vw, 40vw',True)}
