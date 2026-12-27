@@ -20,29 +20,29 @@ def carte(a,coul): return f'<blockquote class="gavis"><footer class="qui"><span 
 CARTES=[('chenes','De vieux chênes au-dessus d’une pelouse','Élagage de deux chênes',ALAIN,'#5B6ABF'),('haies','Haute haie taillée au cordeau','Abattage d’une haie',YVES,'#00796B'),('tonte','Tondeuse sur une pelouse','Tonte à l’année',FR,'#C2185B')]
 COUL={c[3][1]:c[4] for c in CARTES}
 # page, nom court, titre, détail, photos (nom, description), avis, phrase du devis
-T=[('jardins','Jardins','Un jardin à créer ou&nbsp;à&nbsp;refaire','Plan, massifs, gazon, allées, plantation de haies.',[('facade','Massif d’agapanthes devant une maison en pierre'),('jardin','Allée et massifs autour d’un arbre')],None,'Un jardin à créer ou à refaire. '),
-('terrasses','Terrasses et arrosage','Une terrasse ou un&nbsp;arrosage à&nbsp;installer','Terrasses, pavage, arrosage automatique, récupération d’eau de pluie.',[('paves','Pose de pavés au sol'),('terrasse','Terrasse en bois avec une grande table'),('arrosage','Arrosage automatique d’une pelouse')],None,'Une terrasse ou un arrosage à installer. '),
-('haies','Haies et tonte','Un jardin ou des&nbsp;haies à&nbsp;entretenir','Tonte, débroussaillage, taille. À l’année si besoin.',[('haies','Haute haie taillée au cordeau'),('tonte','Tondeuse sur une pelouse')],FR,'Un jardin ou des haies à entretenir. '),
-('arbres','Arbres','Un arbre à tailler ou&nbsp;à&nbsp;abattre','Élagage, abattage, dessouchage.',[('arbres','Élagueur encordé dans un arbre'),('chenes','De vieux chênes au-dessus d’une pelouse')],ALAIN,'Un arbre à tailler ou à abattre. ')]
-AA={'jardins':[('jardin','Allée et massifs'),('rocaille','Rocaille'),('allee','Allée en pierre'),('marches','Marches et plantations')],
-'terrasses':[('terrasse','Terrasse en bois'),('paves','Pavage'),('allee','Allée en pierre'),('arrosage','Arrosage de la pelouse')],
+T=[('jardins','Jardins','Création et&nbsp;aménagement de&nbsp;jardins','Conception, massifs, gazon, plantation de haies, arrosage automatique et récupération d’eau de pluie.',[('massifs','Jardin fleuri avec des massifs et une terrasse pavée'),('jardin','Allée et massifs autour d’un arbre')],None,'Création ou aménagement d’un jardin. '),
+('terrasses','Terrasses','Terrasses, pavage et&nbsp;allées','Terrasses en bois, dallage, pavage et création d’allées.',[('terrasse-bois','Grande terrasse en bois devant une maison')],None,'Création d’une terrasse ou d’une allée. '),
+('haies','Entretien de jardin','Entretien de&nbsp;jardin et&nbsp;taille de&nbsp;haies','Tonte, taille de haies et débroussaillage, ponctuellement ou à l’année.',[('haies','Haute haie taillée au cordeau'),('tonte','Tondeuse sur une pelouse')],FR,'Entretien de jardin, tonte ou taille de haies. '),
+('arbres','Élagage et abattage','Élagage et&nbsp;abattage d’arbres','Élagage, abattage et dessouchage.',[('arbres','Élagueur encordé dans un arbre'),('chenes','De vieux chênes au-dessus d’une pelouse')],ALAIN,'Élagage ou abattage d’un arbre. ')]
+AA={'jardins':[('massifs','Massifs fleuris'),('allee','Allée et hortensias'),('rocaille','Rocaille'),('marches','Marches et plantations'),('jardin','Allée et buis'),('arrosage','Arrosage automatique')],
+'terrasses':[('terrasse-bois','Terrasse en bois'),('pave-terrasse','Terrasse pavée'),('dalles','Dalles en pierre'),('cour','Cour et allée pavées')],
 'haies':[('haie','Taille de haie'),('allee-haies','Haies et pelouse'),('pelouse','Tonte'),('massif','Entretien de massif')],
-'arbres':[('chenes','Élagage de grands arbres'),('elagage','Taille dans l’arbre'),('branches','Branches mortes'),('arbre-seul','Arbre isolé')]}
+'arbres':[('chenes','Élagage de chênes'),('elagage','Élagage avec cordes'),('branches','Retrait du bois mort'),('arbre-seul','Taille d’entretien')]}
 def aa(f,l,i):
     p=lambda k,c,a:f'<img class="{c}" src="img/aa/{f}-{k}-s.webp" srcset="img/aa/{f}-{k}-s.webp 640w, img/aa/{f}-{k}.webp 1000w" sizes="(max-width:599px) 100vw, 46vw" width="1000" height="750" alt="{a}"'+(' loading="lazy" decoding="async"' if i else '')+'>'
     return f'<figure><div class="aa">{p("apres","apres",l+", après (exemple)")}{p("avant","avant",l+", avant (exemple)")}<span class="ga">Avant</span><span class="d">Après</span><input type="range" min="0" max="100" value="50" aria-label="{l}, comparer avant et après"></div><figcaption>{l} <em>Exemple</em></figcaption></figure>'
-COURT={'jardins':'Jardins','terrasses':'Terrasses','haies':'Haies','arbres':'Arbres'}
+COURT={'jardins':'Jardins','terrasses':'Terrasses','haies':'Entretien','arbres':'Élagage'}
 FORM='''<form id="f-devis" novalidate><div><label for="nom">Nom</label><input id="nom" autocomplete="name" maxlength="80"><p class="err" id="e-nom"></p></div>
 <div><label for="tl">Téléphone</label><input id="tl" type="tel" autocomplete="tel" maxlength="30"><p class="err" id="e-tl"></p></div>
 <div class="large"><label for="msg">Votre projet en quelques mots</label><textarea id="msg" maxlength="2000"></textarea></div>
 <div class="large"><button class="btn" type="submit">Envoyer ma demande</button><p id="ok" role="status"></p></div></form>'''
 NOTE=f'<p class="gnote">{G}<strong>4,9</strong>{ET}<a href="{GOOGLE}" target="_blank" rel="noopener">21 avis Google</a></p>'
 TROIS='<div class="trois">'+''.join(f'<article>{img(i,y,"(max-width:800px) 100vw, 31vw")}<h3>{h}</h3>{carte(a,c)}</article>' for i,y,h,a,c in CARTES)+'</div>'
-DEVIS=f'<section class="s-devis" id="devis"><div><h2>Demander un devis</h2><p>Par téléphone au {tel()}, ou en laissant votre numéro ici.</p></div>{FORM}</section>'
+DEVIS=f'<section class="s-devis" id="devis"><div><h2>Demander un devis</h2><p>Par téléphone au {tel()}, ou avec ce formulaire.</p></div>{FORM}</section>'
 QUATRE='<div class="bandes">'+''.join(f'<a href="{s}.html">{img(p[0][0],p[0][1],"(max-width:999px) 100vw, 40vw")}<strong>{n}</strong></a>' for s,n,t,d,p,a,m in T)+'</div>'
 PROV='<p class="prov">Photos provisoires, à remplacer par vos chantiers.</p>'
 def page(f,titre,desc,corps,cl='',pour=''):
-    ici=lambda h:' aria-current="page"' if h==f or (h=='./' and f=='index.html') or (h=='realisations.html' and f in[t[0]+'.html' for t in T]) else ''
+    ici=lambda h:' aria-current="page"' if h==f or (h=='./' and f in('index.html','essai-equipe.html')) or (h=='realisations.html' and f in[t[0]+'.html' for t in T]) else ''
     nav=''.join(f'<a href="{h}"{ici(h)}>{n}</a>' for h,n in(('./','Accueil'),('realisations.html','Réalisations'),('avis.html','Avis'),('#devis','Devis')))
     open(f,'w').write(f'''<!DOCTYPE html>
 <html lang="fr">
@@ -74,16 +74,24 @@ def page(f,titre,desc,corps,cl='',pour=''):
 </body>
 </html>
 ''')
-page('index.html','Nordin Paysage, paysagiste à Pleurtuit (35) depuis 2008','Nordin Paysage, paysagiste à Pleurtuit (35) depuis 2008 : création de jardins, terrasses et pavage, entretien, haies, élagage, arrosage. Tél. 02 99 58 22 67.',f'''<section class="une"><picture><source media="(max-width:800px)" srcset="img/hangar-tel-s.webp 700w, img/hangar-tel.webp 980w" sizes="100vw" width="980" height="1346"><img src="img/hangar.webp" srcset="img/hangar-m.webp 1400w, img/hangar.webp 2048w" sizes="100vw" width="2048" height="1120" alt="Le hangar Nordin Paysage à Pleurtuit, avec les camions de l’entreprise" fetchpriority="high"></picture>
-<div class="titre"><h1>Paysagiste à&nbsp;Pleurtuit</h1><p>Nordin Lakehal et son équipe, depuis 2008. Jardins, haies et grands arbres.</p>
-<p class="act"><a class="btn" href="#devis">Demander un devis</a>{tel()}</p></div></section>
+ACC=('index.html','Nordin Paysage, paysagiste à Pleurtuit (35) depuis 2008','Nordin Paysage, paysagiste à Pleurtuit (35) depuis 2008 : création de jardins, terrasses et pavage, entretien, haies, élagage, arrosage. Tél. 02 99 58 22 67.',f'''<section class="une"><picture><source media="(max-width:800px)" srcset="img/hangar-tel-s.webp 700w, img/hangar-tel.webp 980w" sizes="100vw" width="980" height="1346"><img src="img/hangar.webp" srcset="img/hangar-m.webp 1400w, img/hangar.webp 2048w" sizes="100vw" width="2048" height="1120" alt="Le hangar Nordin Paysage à Pleurtuit, avec les camions de l’entreprise" fetchpriority="high"></picture>
+<div class="titre"><h1>Paysagiste à&nbsp;Pleurtuit</h1><p>Nordin Lakehal et son équipe, depuis 2008. Création de jardins, entretien et élagage.</p>
+<p class="act"><a class="btn" href="#devis">Demander un devis</a><span>ou appelez le {tel()}</span></p></div></section>
 <section class="s-real" id="realisations"><div class="tete"><h2>Réalisations</h2></div>{QUATRE}{PROV}</section>
 <section class="s-avis" id="avis"><div class="tete"><h2>Ce qu’en disent les clients</h2>{NOTE}</div>{TROIS}<p class="suite"><a href="avis.html">Lire les autres avis</a></p></section>''','accueil')
+page(*ACC)
+# essai à part : qui ils sont, sous les avis (rien d'inventé ; les pointillés sont à remplir avec Nordin)
+QUI='''<section class="s-qui" id="equipe"><figure><img src="img/camions.webp" srcset="img/camions-s.webp 640w, img/camions.webp 1140w" sizes="(max-width:999px) 100vw, 50vw" width="1140" height="710" alt="Les camions Nordin Paysage dans le hangar de Pleurtuit" loading="lazy" decoding="async"><figcaption class="prov">Photo de l’équipe à mettre ici.</figcaption></figure>
+<div><h2>L’équipe Nordin Paysage</h2><p>Nordin Lakehal est paysagiste à Pleurtuit depuis 2008. Avec son équipe, il intervient de la création du jardin à son entretien, jusqu’à l’élagage et l’abattage.</p>
+<p>Dans leurs avis, ses clients parlent de délais respectés et d’un terrain nettoyé après l’intervention.</p>
+<div class="acompl"><strong>À compléter avec Nordin</strong><p>Qui sont les personnes de l’équipe, et depuis quand elles travaillent avec lui.</p><p>Comment il prépare un chantier avec le client, et ce à quoi il tient dans son travail.</p></div></div></section>'''
+k=ACC[3];assert k.rstrip().endswith('</section>')
+page('essai-equipe.html','Essai, l’équipe | Nordin Paysage',ACC[2],k+QUI,'accueil')
 def duo(f,vite):
     p=lambda k:f'<img class="{k}" src="img/aa/{f}-{k}-s.webp" srcset="img/aa/{f}-{k}-s.webp 640w, img/aa/{f}-{k}.webp 1000w" sizes="(max-width:599px) 100vw, 50vw" width="1000" height="750" alt=""'+('' if vite else ' loading="lazy" decoding="async"')+'>'
     return p('apres')+p('avant')
-page('realisations.html','Réalisations | Nordin Paysage, paysagiste à Pleurtuit','Jardins, terrasses, haies et arbres : les avant/après de Nordin Paysage à Pleurtuit.',f'''<section class="choix"><div class="intro"><div><h1>Réalisations</h1><p class="det">Glissez sur une photo pour comparer, appuyez dessus pour en voir plus.</p></div><p class="prov">Exemples retouchés, à remplacer par vos chantiers.</p></div>
-<div class="duos">'''+''.join(f'<div class="duo"><div class="aa">{duo(f,i<2)}<span class="ga">Avant</span><span class="d">Après</span><input type="range" min="0" max="100" value="50" aria-label="{n}, comparer avant et après"></div><a class="nom" href="{s}.html" draggable="false"><strong>{n}</strong></a></div>' for i,((s,n,*_),f) in enumerate(zip(T,('jardin','terrasse','allee-haies','chenes'))))+'</div></section>','real')
+page('realisations.html','Réalisations | Nordin Paysage, paysagiste à Pleurtuit','Création de jardins, terrasses, entretien et élagage : les avant/après de Nordin Paysage à Pleurtuit.',f'''<section class="choix"><div class="intro"><div><h1>Réalisations</h1><p class="det">Glissez sur une photo pour comparer, appuyez dessus pour en voir plus.</p></div><p class="prov">Exemples retouchés, à remplacer par vos chantiers.</p></div>
+<div class="duos">'''+''.join(f'<div class="duo"><div class="aa">{duo(f,i<2)}<span class="ga">Avant</span><span class="d">Après</span><input type="range" min="0" max="100" value="50" aria-label="{n}, comparer avant et après"></div><a class="nom" href="{s}.html" draggable="false"><strong>{n}</strong></a></div>' for i,((s,n,*_),f) in enumerate(zip(T,('massifs','terrasse-bois','allee-haies','chenes'))))+'</div></section>','real')
 for k,(s,n,t,d,p,a,m) in enumerate(T):
     onglets=''.join(f'<a href="{x}.html"{' aria-current="page"' if x==s else ""}>{y}</a>' for x,y in COURT.items())
     page(s+'.html',f'{n} | Nordin Paysage, paysagiste à Pleurtuit',t.replace('&nbsp;',' ')+' à Pleurtuit et dans les communes voisines. '+d,f'''<section class="trav"><nav class="ong" aria-label="Types de travaux">{onglets}</nav>

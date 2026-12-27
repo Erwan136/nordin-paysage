@@ -1,9 +1,9 @@
 # Exemples avant/après : la photo « avant » est la même photo ternie. À remplacer par les paires de Nordin (NOM-avant.webp et NOM-apres.webp, même cadrage).
 import numpy as np
 from PIL import Image,ImageFilter
-A='../apercu-v4/img/';B='../apercu-v2/img/';I='img/'
+A='../apercu-v4/img/';B='../apercu-v2/img/';I='img/';N='/mnt/project-files/nordin/apercu-v19-source/photos/'
 P={'jardin':(I+'jardin.webp',(0,300,1800,1650)),'rocaille':(A+'p-creation.jpg',None),'allee':(B+'hero.jpg',None),'marches':(B+'contact.jpg',None),
-'terrasse':(I+'terrasse.webp',None),'paves':(I+'paves.webp',None),'arrosage':(I+'arrosage.webp',None),
+'massifs':(I+'massifs.webp',None),'terrasse-bois':(I+'terrasse-bois.webp',None),'pave-terrasse':(N+'pave-terrasse-source.jpg',None),'dalles':(N+'dalles-source.jpg',None),'cour':(N+'cour-source.jpg',None),'arrosage':(I+'arrosage.webp',None),
 'haie':(I+'haies.webp',None),'allee-haies':(A+'p-haies.jpg',None),'pelouse':(I+'tonte.webp',None),'massif':(I+'facade.webp',None),
 'chenes':(I+'chenes.webp',None),'elagage':(I+'arbres.webp',None),'branches':(I+'arbres.webp',(900,250,1600,775)),'arbre-seul':(I+'jardin.webp',(0,0,1400,1050))}
 for n,(f,b) in P.items():
