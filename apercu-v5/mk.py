@@ -67,7 +67,7 @@ body=f'''<body>
 </section>
 </main>
 <footer><p><strong>Nordin Paysage</strong>, paysagiste à Pleurtuit depuis 2008. 2 bis rue des Métiers, 35730 Pleurtuit. {TEL}</p>
-<details><summary>Mentions légales et données personnelles</summary><p>Éditeur&nbsp;: Nordin Lakehal, entrepreneur individuel, 2 bis rue des Métiers, 35730 Pleurtuit, SIRET 502&nbsp;177&nbsp;314&nbsp;00031. Hébergeur&nbsp;: GitHub, Inc., San Francisco, États-Unis. Les informations du formulaire serviront uniquement à répondre à votre demande de devis. Ce site ne dépose aucun cookie.</p></details>
+<details><summary>Mentions légales et données personnelles</summary><p>Maquette, site non officiel. Cette proposition de site n’est ni éditée ni publiée par Nordin Paysage. Hébergeur&nbsp;: GitHub, Inc., San Francisco, États-Unis. Le formulaire est une démonstration&nbsp;: il n’envoie et n’enregistre rien. Ce site ne dépose aucun cookie.</p></details>
 <p>Logo et photo du dépôt repris de la fiche Google de Nordin Paysage. Les autres photos sont provisoires, à remplacer par vos chantiers. Maquette réalisée par Erwan Prevost.</p></footer>
 <div class="barre" aria-hidden="true"><a class="btn" href="tel:+33299582267" tabindex="-1">Appeler</a><a class="btn blanc" href="#contact" tabindex="-1">Devis</a></div>
 '''
